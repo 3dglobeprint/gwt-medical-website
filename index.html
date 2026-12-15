@@ -206,13 +206,13 @@
 
     /* ── HERO ── */
     .hero {
-      background: #1560C8;
-      min-height: 68vh;
+      background: #023F8C url('brand_assets/hero-background.jpg') center bottom / cover no-repeat;
+      min-height: 100vh;
       position: relative;
       overflow: hidden;
     }
 
-    .carousel { position: relative; min-height: 68vh; }
+    .carousel { position: relative; min-height: 100vh; }
 
     .carousel-slide {
       position: absolute;
@@ -271,7 +271,7 @@
     .carousel-arrow-right { right: 0; }
 
     .hero-text h1 {
-      font-size: clamp(1.7rem, 3.2vw, 2.8rem);
+      font-size: clamp(2rem, 3.8vw, 3.4rem);
       font-weight: 800;
       color: #fff;
       line-height: 1.15;
@@ -281,7 +281,7 @@
     .hero-text h1 span { color: #7EC8F5; }
 
     .hero-text p {
-      font-size: 1rem;
+      font-size: 1.12rem;
       color: rgba(255,255,255,0.8);
       max-width: 520px;
       margin-bottom: 1.6rem;
@@ -326,6 +326,17 @@
       border-color: #fff;
       background: rgba(255,255,255,0.1);
     }
+
+    .hero-oval {
+      justify-self: center;
+      width: 100%;
+      max-width: 600px;
+      aspect-ratio: 6 / 5;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+    }
+    .hero-oval img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 50%; display: block; }
 
     .hero-image-wrap {
       position: relative;
@@ -972,7 +983,7 @@
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
       .carousel-slide { grid-template-columns: 1fr; padding-top: 90px; text-align: center; }
-      .hero-image-wrap { display: none; }
+      .hero-image-wrap, .hero-oval { display: none; }
       .product-grid { grid-template-columns: 1fr; }
       .apps-grid { grid-template-columns: 1fr 1fr; }
       .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px 200px; }
@@ -1115,8 +1126,23 @@
   <section class="hero" id="top">
     <div class="carousel">
 
-      <!-- Slide 1: Crowntec -->
+      <!-- Slide 1: Company -->
       <div class="carousel-slide active">
+        <div class="hero-text">
+          <h1 data-i18n="hero0-h1"></h1>
+          <p data-i18n="hero0-p"></p>
+          <div class="hero-buttons">
+            <a href="#o-nama" class="btn-primary" data-i18n="hero0-btn1"></a>
+            <a href="#contact" class="btn-outline" data-i18n="hero0-btn2"></a>
+          </div>
+        </div>
+        <div class="hero-oval">
+          <img src="brand_assets/hero-pacijent.jpg" alt="Stomatološki pregled" />
+        </div>
+      </div>
+
+      <!-- Slide 2: Crowntec -->
+      <div class="carousel-slide">
         <div class="hero-text">
           <p class="section-label" style="color:#7EC8F5;" data-i18n="hero-label"></p>
           <h1 data-i18n="hero-h1"></h1>
@@ -1135,7 +1161,7 @@
         </div>
       </div>
 
-      <!-- Slide 2: ELS Composite -->
+      <!-- Slide 3: ELS Composite -->
       <div class="carousel-slide">
         <div class="hero-text">
           <p class="section-label" style="color:#7EC8F5;" data-i18n="hero2-label"></p>
@@ -1147,7 +1173,7 @@
           </div>
         </div>
         <div style="display:flex; flex-direction:column; align-items:flex-start; gap:1.2rem;">
-          <img src="brand_assets/Saremco-transparent.svg" alt="Saremco" style="height:38px; width:auto; display:block;" />
+          <img src="brand_assets/Saremco-transparent.svg" alt="Saremco" style="height:38px; width:auto; display:block; filter: brightness(0) invert(1);" />
           <div class="hero-image-wrap">
             <img src="brand_assets/els composite .png" alt="Saremco ELS Composite" />
           </div>
@@ -1168,6 +1194,7 @@
     <div class="carousel-dots">
       <button class="carousel-dot active" aria-label="Slide 1"></button>
       <button class="carousel-dot" aria-label="Slide 2"></button>
+      <button class="carousel-dot" aria-label="Slide 3"></button>
     </div>
 
   </section>
@@ -1546,6 +1573,10 @@
         'nav-contact':        'Kontakt',
 
         /* HERO */
+        'hero0-h1':   'Zajedno do boljih rezultata',
+        'hero0-p':    'GWT Medical je tvrtka koja se bavi distribucijom dentalnih materijala i rješenja za digitalnu stomatologiju i 3D print. S više od 9 godina iskustva i više od 50 uspješnih suradnji dio je digitalne transformacije u stomatologiji.',
+        'hero0-btn1': 'Saznajte više',
+        'hero0-btn2': 'Kontaktirajte nas',
         'hero-label': 'Dentalna rješenja za 3D print',
         'hero-h1':    'Budućnost <span>dentalnih nadomjestaka</span> je ovdje',
         'hero-p':     'GWT Medical isporučuje napredne keramičke kompozitne smole za chairside i laboratorijski 3D tisak — omogućujući izradu trajnih krunica, inleja, onleja, ljuskica i cjelovitih protetskih radova isti dan.',
@@ -1684,6 +1715,10 @@
         'nav-contact':        'Contact',
 
         /* HERO */
+        'hero0-h1':   'Better Results, Together',
+        'hero0-p':    'GWT Medical distributes dental materials and solutions for digital dentistry and 3D printing. With more than 9 years of experience and more than 50 successful collaborations, it is part of the digital transformation of dentistry.',
+        'hero0-btn1': 'Learn More',
+        'hero0-btn2': 'Contact Us',
         'hero-label': 'Dental 3D Printing Solutions',
         'hero-h1':    'The Future of <span>Dental Restorations</span> Is Here',
         'hero-p':     'GWT Medical delivers advanced ceramic composite resins for chairside and laboratory 3D printing — enabling same-day permanent crowns, inlays, onlays, veneers, and full-arch prosthetics.',
