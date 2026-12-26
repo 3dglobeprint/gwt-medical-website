@@ -1,0 +1,58 @@
+/* ── TOP BAR (thin utility bar above the main nav, visible only at the top of the page) ── */
+:root { --topbar-h: 36px; }
+
+body { padding-top: var(--topbar-h); }
+
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 101;
+  height: var(--topbar-h);
+  background: #b5deff;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 5%;
+  transition: transform 0.3s ease;
+}
+
+.topbar ul {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.topbar a {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #004AAD;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+.topbar a:hover { opacity: 0.7; }
+
+.topbar img { width: 16px; height: 16px; display: block; flex-shrink: 0; }
+
+nav { top: var(--topbar-h) !important; transition: top 0.3s ease; }
+
+html.topbar-hidden .topbar { transform: translateY(-100%); }
+html.topbar-hidden nav { top: 0 !important; }
+
+@media (max-width: 600px) {
+  .topbar { justify-content: center; }
+  .topbar ul { gap: 2.25rem; }
+  .topbar a span { display: none; }
+  .topbar img { width: 18px; height: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar, nav { transition: none; }
+}
