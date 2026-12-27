@@ -469,6 +469,38 @@
       .cat-tile-content { padding: 1.5rem 1.75rem; }
     }
 
+    /* ── FEATURED PRODUCTS ── */
+    .featured { background: var(--white); padding: 20px 0 110px 5%; }
+    .featured-inner { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start; }
+    .featured-title { font-family: 'Albert Sans', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 400; font-size: clamp(1.8rem, 2.6vw, 2.5rem); line-height: 1.2; color: var(--blue); }
+    .featured-arrows { display: flex; gap: 10px; margin-top: 1.75rem; }
+    .featured-arrow { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--blue); background: transparent; color: var(--blue); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s, color 0.2s, opacity 0.2s; }
+    .featured-arrow:hover:not(:disabled) { background: var(--blue); color: #fff; }
+    .featured-arrow:disabled { opacity: 0.3; cursor: default; }
+    .featured-arrow svg { width: 20px; height: 20px; }
+    .featured-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 4px 5% 8px 0; scrollbar-width: none; }
+    .featured-track::-webkit-scrollbar { display: none; }
+    .product-card { flex: 0 0 calc((100% - 40px) / 2.7); min-width: 260px; scroll-snap-align: start; display: flex; flex-direction: column; background: var(--grey-100); color: var(--text); text-decoration: none; overflow: hidden; }
+    .product-card-media { aspect-ratio: 1.35; background: #fff; display: flex; align-items: center; justify-content: center; padding: 1.5rem; overflow: hidden; }
+    .product-card-media.dark { background: #000; padding: 0; }
+    .product-card-media.dark img { height: 100%; }
+    .product-card-media img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    .product-card:hover .product-card-media img { transform: scale(1.06); }
+    .product-card-body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem 1.6rem 1.6rem; }
+    .product-card-body h3 { font-family: 'Albert Sans', 'Segoe UI', system-ui, -apple-system, sans-serif; font-size: 1.2rem; font-weight: 700; line-height: 1.3; color: var(--blue); margin-bottom: 0.6rem; }
+    .product-card-body p { font-size: 0.95rem; line-height: 1.6; color: var(--grey-600); margin-bottom: 1.25rem; }
+    .product-card-link { margin-top: auto; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; font-weight: 600; color: var(--blue); }
+    .product-card-link svg { width: 18px; height: 18px; transition: transform 0.3s ease; }
+    .product-card:hover .product-card-link svg { transform: translateX(4px); }
+    @media (max-width: 900px) {
+      .featured { padding: 10px 0 70px 5%; }
+      .featured-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+      .featured-head { display: flex; align-items: center; justify-content: space-between; padding-right: 5%; }
+      .featured-arrows { margin-top: 0; }
+      .product-card { flex-basis: 82%; min-width: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .featured-track { scroll-behavior: auto; } .product-card-media img { transition: none; } }
+
     /* ── STATS STRIP ── */
     .stats-strip {
       background: var(--blue-pale);
@@ -1265,6 +1297,69 @@
     </div>
   </section>
 
+  <!-- FEATURED PRODUCTS -->
+  <section class="featured">
+    <div class="featured-inner">
+      <div class="featured-head soft-reveal">
+        <h2 class="featured-title" data-i18n="featured-title"></h2>
+        <div class="featured-arrows">
+          <button type="button" class="featured-arrow" id="featuredPrev" aria-label="Prethodni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" class="featured-arrow" id="featuredNext" aria-label="Sljedeći"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="featured-track soft-reveal" id="featuredTrack">
+        <a class="product-card" href="karakterizacija.html">
+          <div class="product-card-media"><img src="brand_assets/featured/paintart.webp" alt="" loading="lazy" /></div>
+          <div class="product-card-body">
+            <h3 data-i18n="fp1-title"></h3>
+            <p data-i18n="fp1-text"></p>
+            <span class="product-card-link"><span data-i18n="fp-more"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="product-card" href="3d-print-materijali.html">
+          <div class="product-card-media dark"><img src="brand_assets/featured/crs-prox.webp" alt="" loading="lazy" /></div>
+          <div class="product-card-body">
+            <h3 data-i18n="fp2-title"></h3>
+            <p data-i18n="fp2-text"></p>
+            <span class="product-card-link"><span data-i18n="fp-more"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="product-card" href="saremco-els.html">
+          <div class="product-card-media"><img src="brand_assets/featured/els-composite.webp" alt="" loading="lazy" /></div>
+          <div class="product-card-body">
+            <h3 data-i18n="fp3-title"></h3>
+            <p data-i18n="fp3-text"></p>
+            <span class="product-card-link"><span data-i18n="fp-more"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="product-card" href="adhezija-jetkanje.html">
+          <div class="product-card-media"><img src="brand_assets/featured/cmf-etch.webp" alt="" loading="lazy" /></div>
+          <div class="product-card-body">
+            <h3 data-i18n="fp4-title"></h3>
+            <p data-i18n="fp4-text"></p>
+            <span class="product-card-link"><span data-i18n="fp-more"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="product-card" href="3d-print-materijali.html">
+          <div class="product-card-media"><img src="brand_assets/featured/cleaning-concentrate.webp" alt="" loading="lazy" /></div>
+          <div class="product-card-body">
+            <h3 data-i18n="fp5-title"></h3>
+            <p data-i18n="fp5-text"></p>
+            <span class="product-card-link"><span data-i18n="fp-more"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="product-card" href="saremco-crowntec.html">
+          <div class="product-card-media"><img src="brand_assets/featured/crowntec.webp" alt="" loading="lazy" /></div>
+          <div class="product-card-body">
+            <h3 data-i18n="fp6-title"></h3>
+            <p data-i18n="fp6-text"></p>
+            <span class="product-card-link"><span data-i18n="fp-more"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- STATS -->
   <div class="stats-strip">
     <div class="stat-item">
@@ -1724,6 +1819,21 @@
         'intro-text': '„GWT Medical je tvrtka koja se bavi distribucijom dentalnih materijala i rješenja za digitalnu stomatologiju i 3D print. S više od 9 godina iskustva i više od 100 uspješnih suradnji dio je digitalne transformacije u stomatologiji.“',
         'numbers-label': 'GWT Medical u brojevima',
         'num1': 'godina iskustva', 'num2': 'uspješnih suradnji', 'num3': 'tržišta', 'num4': 'različitih proizvoda',
+        'featured-title': 'Istaknuti proizvodi',
+        'fp-more': 'Više detalja',
+        'fp1-title': 'Saremco ELS paintart',
+        'fp1-text': 'Set boja za karakterizaciju.',
+        'fp2-title': 'CRS ProX',
+        'fp2-text': 'Smola za 3D ispis dentalnih modela izvrsne preciznosti uz atraktivnu cijenu, kompatibilna s većim brojem dentalnih 3D printera.',
+        'fp3-title': 'Saremco ELS (Extra Low Shrinkage) kompozit',
+        'fp3-text': 'Kompozit iznimno visoke kvalitete razvijen i proizveden u Švicarskoj. Osim besprijekorne biokompatibilnosti, ističe se visokom estetikom te iznimno niskim sakupljanjem što ga čini posebnim proizvodom. Dostupan odmah u svim nijansama. Ne sadrži TEGDMA i HEMA monomere.',
+        'fp4-title': 'Saremco CMF ETCH',
+        'fp4-text': 'Nježni gel za jetkanje u tehnici totalnog jetkanja. Zahvaljujući puferiranju caklina i dentin jetkaju se jednako dugo, uz manji rizik od prekomjernog jetkanja i isušivanja dentina. Fina igla omogućuje preciznu aplikaciju bez kapanja i razlijevanja.',
+        'fp5-title': 'Saremco Cleaning Concentrate',
+        'fp5-text': 'Koncentrat za čišćenje 3D printanih radova u ordinaciji i laboratoriju – sigurnija alternativa izopropanolu (IPA) i etanolu. Bez štetnih i zapaljivih para, ne oštećuje površinu printova i ne ostavlja bijele naslage. Iz 3 litre koncentrata dobiva se 17 litara otopine za čišćenje.',
+        'fp6-title': 'Saremco CROWNTEC',
+        'fp6-text': 'Materijal za 3D print trajnih krunica, inlaya, onlaya, ljuskica i umjetnih zuba. Savojna čvrstoća >135 MPa, visoka estetika i CE oznaka, a kompatibilan je s velikim brojem 3D printera i uređaja za naknadno polimeriziranje.',
+
         'tiles-heading': 'Materijali po najvišim standardima estetike i biokompatibilnosti', 'tile1-title': 'Dentalni restaurativni materijali', 'tile1-text': 'Kompoziti, cementi i adhezivi koji spajaju estetiku, dugotrajnost i visoku biokompatibilnost.', 'tile2-title': 'Materijali za dentalni 3D print', 'tile2-text': 'Smole vrhunskih fizikalnih i estetskih svojstava za precizan i pouzdan 3D print.', 'tile-more': 'Saznajte više',
 
         /* CTA */
@@ -1867,6 +1977,21 @@
         'intro-text': '“GWT Medical is a company that distributes dental materials and solutions for digital dentistry and 3D printing. With more than 9 years of experience and more than 100 successful collaborations, it is part of the digital transformation of dentistry.”',
         'numbers-label': 'GWT Medical in numbers',
         'num1': 'years of experience', 'num2': 'successful collaborations', 'num3': 'markets', 'num4': 'different products',
+        'featured-title': 'Featured products',
+        'fp-more': 'More details',
+        'fp1-title': 'Saremco ELS paintart',
+        'fp1-text': 'Colour set for characterisation.',
+        'fp2-title': 'CRS ProX',
+        'fp2-text': '3D printing resin for dental models with excellent precision at an attractive price, compatible with a wide range of dental 3D printers.',
+        'fp3-title': 'Saremco ELS (Extra Low Shrinkage) composite',
+        'fp3-text': 'An exceptionally high-quality composite developed and manufactured in Switzerland. Besides flawless biocompatibility, it stands out for its high aesthetics and extremely low shrinkage. Available immediately in all shades. Free of TEGDMA and HEMA monomers.',
+        'fp4-title': 'Saremco CMF ETCH',
+        'fp4-text': 'Gentle etching gel for the total-etch technique. Thanks to buffering, enamel and dentine can be etched for the same time, with a lower risk of over-etching and drying out the dentine. The fine needle allows precise application without dripping or flowing.',
+        'fp5-title': 'Saremco Cleaning Concentrate',
+        'fp5-text': 'Concentrate for cleaning 3D printed objects in the practice and lab – a safer alternative to isopropanol (IPA) and ethanol. No hazardous or flammable vapours, does not attack the surface of prints and leaves no white deposits. 3 litres of concentrate make 17 litres of cleaning solution.',
+        'fp6-title': 'Saremco CROWNTEC',
+        'fp6-text': '3D printing material for permanent crowns, inlays, onlays, veneers and artificial teeth. Flexural strength >135 MPa, high aesthetics and CE marked, compatible with a wide range of 3D printers and post-curing units.',
+
         'tiles-heading': 'Materials meeting the highest standards of aesthetics and biocompatibility', 'tile1-title': 'Dental restorative materials', 'tile1-text': 'Composites, cements and adhesives combining aesthetics, durability and high biocompatibility.', 'tile2-title': 'Dental 3D printing materials', 'tile2-text': 'Resins with outstanding physical and aesthetic properties for precise, reliable 3D printing.', 'tile-more': 'Learn more',
 
         /* CTA */
@@ -1998,6 +2123,18 @@
         entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); so.unobserve(e.target); } });
       }, { rootMargin: '0px 0px -12% 0px' });
       softs.forEach(function(el){ so.observe(el); });
+    }
+
+    var track = document.getElementById('featuredTrack');
+    if (track) {
+      var prev = document.getElementById('featuredPrev'), next = document.getElementById('featuredNext');
+      function step(){ var c = track.querySelector('.product-card'); return c ? c.getBoundingClientRect().width + 20 : 300; }
+      function update(){ prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2; }
+      prev.addEventListener('click', function(){ track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }); });
+      next.addEventListener('click', function(){ track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }); });
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
     }
 
     function countUp(el){
