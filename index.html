@@ -446,7 +446,8 @@
     }
 
     /* ── CATEGORY TILES (below numbers) ── */
-    .cat-section { background: var(--white); padding: 90px 5% 100px; }
+    .cat-section { background: var(--white); padding: 90px 5% 90px; }
+    .section-divider { height: 1px; background: var(--grey-200); margin: 0 max(5%, calc((100% - 1240px) / 2)); }
     .cat-heading { max-width: 1240px; margin: 0 auto 2.25rem; color: var(--blue); text-align: center; }
     .cat-heading, .cat-tile-content h3 { font-family: 'Albert Sans', 'Segoe UI', system-ui, -apple-system, sans-serif; }
     .cat-tiles { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -470,7 +471,9 @@
     }
 
     /* ── FEATURED PRODUCTS ── */
-    .featured { background: var(--white); padding: 20px 0 110px 5%; }
+    .featured { background: var(--white); padding: 90px 0 110px max(5%, calc((100% - 1240px) / 2)); }
+    .featured .soft-reveal { transition-delay: 0.35s; }
+    .featured .featured-track.soft-reveal { transition-delay: 0.6s; }
     .featured-inner { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start; }
     .featured-title { font-family: 'Albert Sans', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 400; font-size: clamp(1.8rem, 2.6vw, 2.5rem); line-height: 1.2; color: var(--blue); }
     .featured-arrows { display: flex; gap: 10px; margin-top: 1.75rem; }
@@ -493,7 +496,7 @@
     .product-card-link svg { width: 18px; height: 18px; transition: transform 0.3s ease; }
     .product-card:hover .product-card-link svg { transform: translateX(4px); }
     @media (max-width: 900px) {
-      .featured { padding: 10px 0 70px 5%; }
+      .featured { padding: 60px 0 70px 5%; }
       .featured-inner { grid-template-columns: 1fr; gap: 1.5rem; }
       .featured-head { display: flex; align-items: center; justify-content: space-between; padding-right: 5%; }
       .featured-arrows { margin-top: 0; }
@@ -1296,6 +1299,8 @@
       </a>
     </div>
   </section>
+
+  <div class="section-divider" role="presentation"></div>
 
   <!-- FEATURED PRODUCTS -->
   <section class="featured">
@@ -2122,7 +2127,10 @@
       var so = new IntersectionObserver(function(entries){
         entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); so.unobserve(e.target); } });
       }, { rootMargin: '0px 0px -12% 0px' });
-      softs.forEach(function(el){ so.observe(el); });
+      var soLate = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); soLate.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -28% 0px' });
+      softs.forEach(function(el){ (el.closest('.featured') ? soLate : so).observe(el); });
     }
 
     var track = document.getElementById('featuredTrack');
