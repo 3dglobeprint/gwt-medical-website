@@ -445,6 +445,25 @@
       .numbers-grid { grid-template-columns: 1fr; }
     }
 
+    /* ── CATEGORY TILES (below numbers) ── */
+    .cat-tiles { background: var(--white); padding: 100px 5%; display: flex; justify-content: center; gap: 20px; }
+    .cat-tile { position: relative; flex: 1 1 0; max-width: 540px; aspect-ratio: 0.83; overflow: hidden; display: block; color: #fff; text-decoration: none; background: var(--blue-dark); }
+    .cat-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    .cat-tile-restorative img { object-position: 62% center; }
+    .cat-tile-print img { object-position: 58% center; }
+    .cat-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,20,50,0.72) 0%, rgba(0,20,50,0.35) 35%, rgba(0,20,50,0.08) 60%); pointer-events: none; }
+    .cat-tile:hover img { transform: scale(1.05); }
+    .cat-tile-content { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 2.5rem; }
+    .cat-tile-content h3 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); font-weight: 700; line-height: 1.15; margin-bottom: 0.75rem; }
+    .cat-tile-content p { font-size: 1rem; line-height: 1.5; opacity: 0.92; max-width: 400px; margin-bottom: 1.1rem; }
+    .cat-tile-link { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12rem; text-transform: uppercase; padding-bottom: 3px; border-bottom: 1px solid currentColor; }
+    @media (max-width: 767px) {
+      .cat-tiles { flex-direction: column; align-items: center; padding: 60px 5%; }
+      .cat-tile { width: 100%; flex: none; aspect-ratio: 4 / 5; max-height: 480px; }
+      .cat-tile-content { padding: 1.75rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .cat-tile img { transition: none; } }
+
     /* ── STATS STRIP ── */
     .stats-strip {
       background: var(--blue-pale);
@@ -1220,6 +1239,26 @@
     </div>
   </section>
 
+  <!-- CATEGORY TILES -->
+  <section class="cat-tiles">
+    <a class="cat-tile cat-tile-restorative" href="kompoziti.html">
+      <img src="brand_assets/kompozit.jpg" alt="" loading="lazy" />
+      <div class="cat-tile-content">
+        <h3 data-i18n="tile1-title"></h3>
+        <p data-i18n="tile1-text"></p>
+        <span class="cat-tile-link" data-i18n="tile-more"></span>
+      </div>
+    </a>
+    <a class="cat-tile cat-tile-print" href="3d-print-materijali.html">
+      <img src="brand_assets/3d-printing-resin.jpg" alt="" loading="lazy" />
+      <div class="cat-tile-content">
+        <h3 data-i18n="tile2-title"></h3>
+        <p data-i18n="tile2-text"></p>
+        <span class="cat-tile-link" data-i18n="tile-more"></span>
+      </div>
+    </a>
+  </section>
+
   <!-- STATS -->
   <div class="stats-strip">
     <div class="stat-item">
@@ -1679,6 +1718,7 @@
         'intro-text': '„GWT Medical je tvrtka koja se bavi distribucijom dentalnih materijala i rješenja za digitalnu stomatologiju i 3D print. S više od 9 godina iskustva i više od 100 uspješnih suradnji dio je digitalne transformacije u stomatologiji.“',
         'numbers-label': 'GWT Medical u brojevima',
         'num1': 'godina iskustva', 'num2': 'uspješnih suradnji', 'num3': 'tržišta', 'num4': 'različitih proizvoda',
+        'tile1-title': 'Dentalni restaurativni materijali', 'tile1-text': 'Kompoziti, cementi i adhezivi koji spajaju estetiku, dugotrajnost i visoku biokompatibilnost.', 'tile2-title': 'Materijali za dentalni 3D print', 'tile2-text': 'Smole vrhunskih fizikalnih i estetskih svojstava za precizan i pouzdan 3D print.', 'tile-more': 'Saznajte više',
 
         /* CTA */
         'cta-label': 'Kontaktirajte nas',
@@ -1821,6 +1861,7 @@
         'intro-text': '“GWT Medical is a company that distributes dental materials and solutions for digital dentistry and 3D printing. With more than 9 years of experience and more than 100 successful collaborations, it is part of the digital transformation of dentistry.”',
         'numbers-label': 'GWT Medical in numbers',
         'num1': 'years of experience', 'num2': 'successful collaborations', 'num3': 'markets', 'num4': 'different products',
+        'tile1-title': 'Dental restorative materials', 'tile1-text': 'Composites, cements and adhesives combining aesthetics, durability and high biocompatibility.', 'tile2-title': 'Dental 3D printing materials', 'tile2-text': 'Resins with outstanding physical and aesthetic properties for precise, reliable 3D printing.', 'tile-more': 'Learn more',
 
         /* CTA */
         'cta-label': 'Get in Touch',
