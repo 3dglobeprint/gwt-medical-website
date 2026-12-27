@@ -424,8 +424,9 @@
     .numbers { max-width: 1240px; margin: 0 auto; color: var(--blue); }
     .numbers hr { border: none; height: 2px; background: var(--blue); opacity: 0.85; }
     .numbers-label { display: block; margin-top: 3.5rem; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.15rem; text-transform: uppercase; }
-    .numbers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; margin: 3rem 0 6rem; }
-    .number-value { display: block; font-family: 'Poppins', sans-serif; font-weight: 800; font-size: clamp(4.5rem, 9vw, 8rem); line-height: 1; letter-spacing: -0.25rem; }
+    .numbers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; margin: 3rem 0 6rem; }
+    .number-value { display: block; font-family: 'Poppins', sans-serif; font-weight: 800; font-size: clamp(4rem, 7vw, 6.5rem); line-height: 1; letter-spacing: -0.25rem; }
+    @media (max-width: 1100px) { .numbers-grid { grid-template-columns: repeat(2, 1fr); } }
     .number-label { display: block; margin-top: 0.8rem; font-family: 'Poppins', sans-serif; font-size: 1.35rem; font-weight: 700; line-height: 1.25; max-width: 240px; }
     .reveal { opacity: 0; transform: translateY(120px); transition: opacity 0.8s ease 0.3s, transform 0.8s cubic-bezier(0.45, 0, 0.55, 1) 0.3s; }
     .reveal.in { opacity: 1; transform: none; }
@@ -438,7 +439,10 @@
       .intro-logo-parallax { position: static; }
       .intro-logo img { width: 54%; margin-left: auto; }
       .numbers { margin-top: 3.5rem; }
-      .numbers-grid { grid-template-columns: 1fr; gap: 3rem; margin-bottom: 4rem; }
+      .numbers-grid { gap: 3rem; margin-bottom: 4rem; }
+    }
+    @media (max-width: 600px) {
+      .numbers-grid { grid-template-columns: 1fr; }
     }
 
     /* ── STATS STRIP ── */
@@ -1208,8 +1212,9 @@
       <span class="numbers-label reveal" data-i18n="numbers-label"></span>
       <div class="numbers-grid">
         <div class="number-item reveal"><span class="number-value" data-count="9">0</span><span class="number-label" data-i18n="num1"></span></div>
-        <div class="number-item reveal"><span class="number-value" data-count="50" data-suffix="+">0</span><span class="number-label" data-i18n="num2"></span></div>
+        <div class="number-item reveal"><span class="number-value" data-count="100" data-suffix="+">0</span><span class="number-label" data-i18n="num2"></span></div>
         <div class="number-item reveal"><span class="number-value" data-count="2">0</span><span class="number-label" data-i18n="num3"></span></div>
+        <div class="number-item reveal"><span class="number-value" data-count="50" data-suffix="+">0</span><span class="number-label" data-i18n="num4"></span></div>
       </div>
       <hr class="reveal" />
     </div>
@@ -1673,7 +1678,7 @@
         'clients-title': 'Naši klijenti',
         'intro-text': '„GWT Medical je tvrtka koja se bavi distribucijom dentalnih materijala i rješenja za digitalnu stomatologiju i 3D print. S više od 9 godina iskustva i više od 50 uspješnih suradnji dio je digitalne transformacije u stomatologiji.“',
         'numbers-label': 'GWT Medical u brojevima',
-        'num1': 'godina iskustva', 'num2': 'projekata', 'num3': 'ekskluzivna zastupstva',
+        'num1': 'godina iskustva', 'num2': 'uspješnih suradnji', 'num3': 'tržišta', 'num4': 'različitih proizvoda',
 
         /* CTA */
         'cta-label': 'Kontaktirajte nas',
@@ -1815,7 +1820,7 @@
         'clients-title': 'Our Clients',
         'intro-text': '“GWT Medical is a company that distributes dental materials and solutions for digital dentistry and 3D printing. With more than 9 years of experience and more than 50 successful collaborations, it is part of the digital transformation of dentistry.”',
         'numbers-label': 'GWT Medical in numbers',
-        'num1': 'years of experience', 'num2': 'projects', 'num3': 'exclusive distributorships',
+        'num1': 'years of experience', 'num2': 'successful collaborations', 'num3': 'markets', 'num4': 'different products',
 
         /* CTA */
         'cta-label': 'Get in Touch',
