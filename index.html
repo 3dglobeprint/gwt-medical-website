@@ -446,23 +446,27 @@
     }
 
     /* ── CATEGORY TILES (below numbers) ── */
-    .cat-tiles { background: var(--white); padding: 100px 5%; display: flex; justify-content: center; gap: 20px; }
-    .cat-tile { position: relative; flex: 1 1 0; max-width: 540px; aspect-ratio: 0.83; overflow: hidden; display: block; color: #fff; text-decoration: none; background: var(--blue-dark); }
+    .cat-section { background: var(--white); padding: 90px 5% 100px; }
+    .cat-heading { max-width: 1240px; margin: 0 auto 2.25rem; color: var(--blue); }
+    .cat-tiles { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .cat-tile { position: relative; aspect-ratio: 1.6; overflow: hidden; display: block; color: #fff; text-decoration: none; background: var(--blue-dark); }
     .cat-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
-    .cat-tile-restorative img { object-position: 62% center; }
-    .cat-tile-print img { object-position: 58% center; }
-    .cat-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,20,50,0.72) 0%, rgba(0,20,50,0.35) 35%, rgba(0,20,50,0.08) 60%); pointer-events: none; }
+    .cat-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,20,50,0.7) 0%, rgba(0,20,50,0.35) 38%, rgba(0,20,50,0) 65%); pointer-events: none; }
     .cat-tile:hover img { transform: scale(1.05); }
-    .cat-tile-content { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 2.5rem; }
-    .cat-tile-content h3 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); font-weight: 700; line-height: 1.15; margin-bottom: 0.75rem; }
-    .cat-tile-content p { font-size: 1rem; line-height: 1.5; opacity: 0.92; max-width: 400px; margin-bottom: 1.1rem; }
-    .cat-tile-link { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12rem; text-transform: uppercase; padding-bottom: 3px; border-bottom: 1px solid currentColor; }
+    .cat-tile-content { position: absolute; top: 0; left: 0; right: 0; z-index: 1; padding: 2.25rem 2.5rem; }
+    .cat-tile-content h3 { font-size: clamp(1.4rem, 2.2vw, 2rem); font-weight: 700; line-height: 1.2; margin-bottom: 0.9rem; max-width: 420px; }
+    .cat-tile-link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; font-weight: 600; }
+    .cat-tile-link svg { width: 18px; height: 18px; transition: transform 0.3s ease; }
+    .cat-tile:hover .cat-tile-link svg { transform: translateX(4px); }
+    .soft-reveal { opacity: 0; transform: translateY(40px); transition: opacity 1.2s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    .soft-reveal.in { opacity: 1; transform: none; }
+    .cat-tile.soft-reveal:nth-child(2) { transition-delay: 0.18s; }
+    @media (prefers-reduced-motion: reduce) { .soft-reveal { opacity: 1; transform: none; transition: none; } .cat-tile img { transition: none; } }
     @media (max-width: 767px) {
-      .cat-tiles { flex-direction: column; align-items: center; padding: 60px 5%; }
-      .cat-tile { width: 100%; flex: none; aspect-ratio: 4 / 5; max-height: 480px; }
-      .cat-tile-content { padding: 1.75rem; }
+      .cat-section { padding: 60px 5%; }
+      .cat-tiles { grid-template-columns: 1fr; }
+      .cat-tile-content { padding: 1.5rem 1.75rem; }
     }
-    @media (prefers-reduced-motion: reduce) { .cat-tile img { transition: none; } }
 
     /* ── STATS STRIP ── */
     .stats-strip {
@@ -1240,23 +1244,24 @@
   </section>
 
   <!-- CATEGORY TILES -->
-  <section class="cat-tiles">
-    <a class="cat-tile cat-tile-restorative" href="kompoziti.html">
-      <img src="brand_assets/kompozit.jpg" alt="" loading="lazy" />
-      <div class="cat-tile-content">
-        <h3 data-i18n="tile1-title"></h3>
-        <p data-i18n="tile1-text"></p>
-        <span class="cat-tile-link" data-i18n="tile-more"></span>
-      </div>
-    </a>
-    <a class="cat-tile cat-tile-print" href="3d-print-materijali.html">
-      <img src="brand_assets/3d-printing-resin.jpg" alt="" loading="lazy" />
-      <div class="cat-tile-content">
-        <h3 data-i18n="tile2-title"></h3>
-        <p data-i18n="tile2-text"></p>
-        <span class="cat-tile-link" data-i18n="tile-more"></span>
-      </div>
-    </a>
+  <section class="cat-section">
+    <h2 class="section-title cat-heading soft-reveal" data-i18n="tiles-heading"></h2>
+    <div class="cat-tiles">
+      <a class="cat-tile soft-reveal" href="kompoziti.html">
+        <img src="brand_assets/kompozit.jpg" alt="" loading="lazy" style="object-position: center 60%;" />
+        <div class="cat-tile-content">
+          <h3 data-i18n="tile1-title"></h3>
+          <span class="cat-tile-link"><span data-i18n="tile-more"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      <a class="cat-tile soft-reveal" href="3d-print-materijali.html">
+        <img src="brand_assets/3d-printing-resin.jpg" alt="" loading="lazy" style="object-position: center 70%;" />
+        <div class="cat-tile-content">
+          <h3 data-i18n="tile2-title"></h3>
+          <span class="cat-tile-link"><span data-i18n="tile-more"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+    </div>
   </section>
 
   <!-- STATS -->
@@ -1718,7 +1723,7 @@
         'intro-text': '„GWT Medical je tvrtka koja se bavi distribucijom dentalnih materijala i rješenja za digitalnu stomatologiju i 3D print. S više od 9 godina iskustva i više od 100 uspješnih suradnji dio je digitalne transformacije u stomatologiji.“',
         'numbers-label': 'GWT Medical u brojevima',
         'num1': 'godina iskustva', 'num2': 'uspješnih suradnji', 'num3': 'tržišta', 'num4': 'različitih proizvoda',
-        'tile1-title': 'Dentalni restaurativni materijali', 'tile1-text': 'Kompoziti, cementi i adhezivi koji spajaju estetiku, dugotrajnost i visoku biokompatibilnost.', 'tile2-title': 'Materijali za dentalni 3D print', 'tile2-text': 'Smole vrhunskih fizikalnih i estetskih svojstava za precizan i pouzdan 3D print.', 'tile-more': 'Saznajte više',
+        'tiles-heading': 'Materijali po najvišim standardima estetike i biokompatibilnosti', 'tile1-title': 'Dentalni restaurativni materijali', 'tile1-text': 'Kompoziti, cementi i adhezivi koji spajaju estetiku, dugotrajnost i visoku biokompatibilnost.', 'tile2-title': 'Materijali za dentalni 3D print', 'tile2-text': 'Smole vrhunskih fizikalnih i estetskih svojstava za precizan i pouzdan 3D print.', 'tile-more': 'Saznajte više',
 
         /* CTA */
         'cta-label': 'Kontaktirajte nas',
@@ -1861,7 +1866,7 @@
         'intro-text': '“GWT Medical is a company that distributes dental materials and solutions for digital dentistry and 3D printing. With more than 9 years of experience and more than 100 successful collaborations, it is part of the digital transformation of dentistry.”',
         'numbers-label': 'GWT Medical in numbers',
         'num1': 'years of experience', 'num2': 'successful collaborations', 'num3': 'markets', 'num4': 'different products',
-        'tile1-title': 'Dental restorative materials', 'tile1-text': 'Composites, cements and adhesives combining aesthetics, durability and high biocompatibility.', 'tile2-title': 'Dental 3D printing materials', 'tile2-text': 'Resins with outstanding physical and aesthetic properties for precise, reliable 3D printing.', 'tile-more': 'Learn more',
+        'tiles-heading': 'Materials meeting the highest standards of aesthetics and biocompatibility', 'tile1-title': 'Dental restorative materials', 'tile1-text': 'Composites, cements and adhesives combining aesthetics, durability and high biocompatibility.', 'tile2-title': 'Dental 3D printing materials', 'tile2-text': 'Resins with outstanding physical and aesthetic properties for precise, reliable 3D printing.', 'tile-more': 'Learn more',
 
         /* CTA */
         'cta-label': 'Get in Touch',
@@ -1982,6 +1987,16 @@
         entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
       }, { rootMargin: '0px 0px 120px 0px' });
       reveals.forEach(function(el){ ro.observe(el); });
+    }
+
+    var softs = document.querySelectorAll('.soft-reveal');
+    if (reduce || !('IntersectionObserver' in window)) {
+      softs.forEach(function(el){ el.classList.add('in'); });
+    } else {
+      var so = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); so.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -12% 0px' });
+      softs.forEach(function(el){ so.observe(el); });
     }
 
     function countUp(el){
