@@ -56,3 +56,6 @@ html.topbar-hidden nav { top: 0 !important; }
 @media (prefers-reduced-motion: reduce) {
   .topbar, nav { transition: none; }
 }
+
+/* Dropdown labels that only open a submenu (not links) */
+.nav-dropdown a.nav-label { cursor: default; }
