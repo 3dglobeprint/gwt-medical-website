@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="brand_assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="brand_assets/favicon-64.png" />
+  <link rel="shortcut icon" href="brand_assets/favicon-32.png" />
+  <title>Saremco CMF sustav adhezije – GWT Medical</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #004AAD; --blue-dark: #003580; --blue-light: #1A6DD4;
+      --blue-pale: #EBF2FF; --white: #FFFFFF;
+      --grey-100: #F4F7FB; --grey-200: #E2EAF4; --grey-600: #5A6A7E;
+      --text: #111827; --radius: 12px;
+      --shadow: 0 4px 24px rgba(0,74,173,0.10);
+      --shadow-lg: 0 12px 48px rgba(0,74,173,0.16);
+    }
+    html { scroll-behavior: smooth; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', system-ui, sans-serif; }
+    body { font-family: 'Albert Sans', 'Segoe UI', system-ui, -apple-system, sans-serif; color: var(--text); background: var(--white); line-height: 1.6; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--blue); display: flex; align-items: center; justify-content: space-between; padding: 0 5%; height: 72px; box-shadow: 0 2px 16px rgba(0,0,0,0.18); }
+    .nav-logo { height: 72px; overflow: hidden; display: flex; align-items: center; }
+    .nav-logo img { height: 179px; display: block; flex-shrink: 0; }
+    .nav-links { display: flex; gap: 0.2rem; list-style: none; align-items: center; }
+    .nav-links > li { position: relative; }
+    .nav-links > li > a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.88rem; font-weight: 500; letter-spacing: 0.02em; transition: color 0.2s; display: flex; align-items: center; gap: 0.3rem; padding: 0.4rem 0.75rem; border-radius: 6px; white-space: nowrap; }
+    .nav-links > li > a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .nav-arrow { font-size: 0.6rem; opacity: 0.75; transition: transform 0.2s; flex-shrink: 0; }
+    .nav-links > li:hover .nav-arrow { transform: rotate(180deg); }
+    .nav-dropdown { position: absolute; top: 100%; left: 0; background: #fff; border-radius: 10px; box-shadow: 0 8px 32px rgba(0,74,173,0.18); min-width: 210px; opacity: 0; pointer-events: none; transform: translateY(-4px); transition: opacity 0.2s, transform 0.2s; z-index: 200; padding: 0.4rem; padding-top: 0.6rem; border: 1px solid var(--grey-200); }
+    .nav-links > li:hover .nav-dropdown, .nav-links > li:focus-within .nav-dropdown { opacity: 1; pointer-events: all; transform: translateY(0); }
+    .nav-dropdown a { display: block; padding: 0.65rem 1rem; color: var(--text); text-decoration: none; font-size: 0.875rem; font-weight: 500; border-radius: 7px; transition: background 0.15s, color 0.15s; white-space: nowrap; }
+    .nav-dropdown a:hover { background: var(--blue-pale); color: var(--blue); }
+    .nav-contact-btn { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff !important; padding: 0.4rem 1rem !important; border-radius: 6px; transition: background 0.2s !important; }
+    .nav-contact-btn:hover { background: rgba(255,255,255,0.25) !important; }
+    .lang-dropdown { left: auto !important; right: 0; }
+    .lang-active { color: var(--blue) !important; background: var(--blue-pale) !important; }
+    .nav-dropdown-item { position: relative; }
+    .nav-dropdown-item > a { display: flex; justify-content: space-between; align-items: center; }
+    .sub-arrow { font-size: 1rem; opacity: 0.5; margin-left: 0.5rem; }
+    .nav-subdropdown { position: absolute; left: 100%; top: 0; background: #fff; border-radius: 10px; box-shadow: 0 8px 32px rgba(0,74,173,0.18); min-width: 200px; opacity: 0; pointer-events: none; transform: translateX(-6px); transition: opacity 0.2s, transform 0.2s; z-index: 300; padding: 0.4rem; border: 1px solid var(--grey-200); }
+    .has-submenu:hover .nav-subdropdown { opacity: 1; pointer-events: all; transform: translateX(0); }
+    .nav-subdropdown-item { position: relative; }
+    .nav-subdropdown-item > a { display: flex; justify-content: space-between; align-items: center; }
+    .nav-subsubdropdown { position: absolute; left: 100%; top: 0; background: #fff; border-radius: 10px; box-shadow: 0 8px 32px rgba(0,74,173,0.18); min-width: 200px; opacity: 0; visibility: hidden; transform: translateX(-6px); transition: opacity 0.15s 0.15s, transform 0.15s 0.15s, visibility 0s 0.3s; z-index: 400; padding: 0.4rem; border: 1px solid var(--grey-200); }
+    .has-subsubmenu:hover .nav-subsubdropdown, .has-subsubmenu.ssm-open .nav-subsubdropdown { opacity: 1; visibility: visible; transform: translateX(0); transition: opacity 0.15s, transform 0.15s, visibility 0s; }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 72px; background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%); }
+    .hero-text { display: flex; flex-direction: column; justify-content: center; padding: 5% 5% 5% 6%; }
+    .hero-badge { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.9); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.35rem 0.9rem; border-radius: 20px; margin-bottom: 1.4rem; width: fit-content; }
+    .hero-ref { font-size: 0.8rem; color: rgba(255,255,255,0.5); font-weight: 600; letter-spacing: 0.08em; margin-bottom: 0.5rem; text-transform: uppercase; }
+    .hero-text h1 { font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 800; color: #fff; line-height: 1.1; margin-bottom: 0.4rem; }
+    .hero-text h1 em { font-style: normal; color: rgba(255,255,255,0.6); font-size: 0.6em; font-weight: 500; display: block; margin-top: 0.3rem; letter-spacing: 0.02em; }
+    .hero-tagline { color: rgba(255,255,255,0.78); font-size: 1.05rem; margin: 1.2rem 0 2rem; max-width: 440px; line-height: 1.7; }
+    .hero-free { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .hero-free-badge { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.8rem; border-radius: 20px; }
+    .hero-cta { display: inline-flex; align-items: center; gap: 0.5rem; background: #fff; color: var(--blue); font-weight: 700; font-size: 0.95rem; padding: 0.85rem 1.8rem; border-radius: 8px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 20px rgba(0,0,0,0.2); width: fit-content; }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.25); }
+    .hero-image { display: flex; align-items: center; justify-content: center; padding: 4rem 5% 4rem 3%; }
+    .hero-image img { max-width: 100%; max-height: 70vh; object-fit: contain; filter: drop-shadow(0 20px 60px rgba(0,0,0,0.35)); }
+
+    /* HIGHLIGHTS */
+    .highlights { background: var(--blue); padding: 3rem 5%; }
+    .highlights-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.15); border-radius: var(--radius); overflow: hidden; }
+    .highlight-item { background: rgba(255,255,255,0.06); padding: 2rem 1.5rem; text-align: center; }
+    .highlight-icon { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+    .highlight-item h3 { color: #fff; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .highlight-item p { color: rgba(255,255,255,0.65); font-size: 0.82rem; line-height: 1.5; }
+
+    /* SECTIONS */
+    .section { padding: 6rem 5%; }
+    .section-alt { background: var(--grey-100); }
+    .section-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.75rem; }
+    .section-title { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; color: var(--text); line-height: 1.2; margin-bottom: 1rem; }
+    .section-subtitle { font-size: 1.02rem; color: var(--grey-600); max-width: 580px; line-height: 1.75; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-text p { color: var(--grey-600); margin-top: 1.4rem; line-height: 1.8; font-size: 1rem; }
+    .about-features { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .feature-row { display: flex; align-items: flex-start; gap: 0.75rem; }
+    .feature-dot { width: 8px; height: 8px; background: var(--blue); border-radius: 50%; flex-shrink: 0; margin-top: 0.45rem; }
+    .feature-row span { font-size: 0.95rem; color: var(--text); font-weight: 500; }
+    .about-image { border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-lg); background: var(--grey-100); display: flex; align-items: center; justify-content: center; padding: 2rem; }
+    .about-image img { max-width: 100%; object-fit: contain; }
+
+    /* SHADES */
+    .shades-grid { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+    .shade-pill { background: var(--white); border: 1.5px solid var(--grey-200); color: var(--text); font-size: 0.82rem; font-weight: 600; padding: 0.45rem 1rem; border-radius: 20px; transition: border-color 0.2s, background 0.2s; }
+    .shade-pill:hover { border-color: var(--blue); background: var(--blue-pale); color: var(--blue); }
+
+    /* SPECS */
+    .specs-wrap { max-width: 760px; margin: 3rem auto 0; }
+    .specs-table { width: 100%; border-collapse: collapse; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+    .specs-table tr:nth-child(odd) { background: var(--white); }
+    .specs-table tr:nth-child(even) { background: var(--grey-100); }
+    .specs-table td { padding: 1rem 1.4rem; font-size: 0.95rem; border-bottom: 1px solid var(--grey-200); }
+    .specs-table td:first-child { font-weight: 600; color: var(--blue); width: 40%; }
+    .specs-table tr:last-child td { border-bottom: none; }
+
+    /* CTA */
+    .cta-section { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%); padding: 6rem 5%; text-align: center; }
+    .cta-section h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; color: #fff; margin-bottom: 1rem; }
+    .cta-section p { color: rgba(255,255,255,0.72); font-size: 1.05rem; max-width: 500px; margin: 0 auto 2.5rem; line-height: 1.7; }
+    .cta-btn { display: inline-block; background: #fff; color: var(--blue); font-weight: 700; font-size: 1rem; padding: 1rem 2.2rem; border-radius: 8px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.28); }
+    .cta-note { margin-top: 1.2rem; color: rgba(255,255,255,0.5); font-size: 0.82rem; }
+
+    /* FOOTER */
+    footer { background: #033F8F; color: rgba(255,255,255,0.7); padding: 48px 5%; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-main { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem; padding-bottom: 2rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.15); }
+    .footer-col { display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.9rem; min-width: 180px; }
+    .footer-col strong { color: #fff; font-weight: 700; }
+    .footer-col a { color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.2s; }
+    .footer-col a:hover { color: #fff; }
+    @media (max-width: 600px) { .footer-main { flex-direction: column; gap: 1.5rem; } }
+    .footer-logo img { height: 31px; display: block; }
+    .footer-copy { font-size: 0.85rem; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: #fff; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-image { padding: 2rem 5%; max-height: 50vw; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .highlights-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .highlights-grid { grid-template-columns: 1fr; }
+    }
+    /* BOND STRENGTH / USE CARDS */
+    .bond-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 2.5rem; max-width: 900px; }
+    .bond-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.8rem 1.8rem 1.4rem; }
+    .bond-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; color: var(--text); }
+    .bond-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.7rem 0; border-top: 1px solid var(--grey-200); font-size: 0.92rem; color: var(--grey-600); }
+    .bond-row strong { font-family: 'Poppins', sans-serif; font-size: 1.35rem; color: var(--blue); font-weight: 800; }
+    .bond-note { margin-top: 1.5rem; font-size: 0.82rem; color: var(--grey-600); }
+    .use-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 2.5rem; }
+    .use-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.6rem 1.4rem; text-align: center; }
+    .use-card .use-icon { font-size: 1.8rem; display: block; margin-bottom: 0.6rem; }
+    .use-card h3 { font-size: 0.98rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .use-card p { font-size: 0.83rem; color: var(--grey-600); line-height: 1.55; }
+    .pair-box { margin-top: 2.5rem; padding: 1.2rem 1.4rem; background: var(--blue-pale); border-left: 4px solid var(--blue); border-radius: 10px; font-size: 0.93rem; color: var(--blue-dark); line-height: 1.6; max-width: 900px; }
+    .pair-box a { color: var(--blue); font-weight: 700; }
+    @media (max-width: 900px) { .bond-grid { grid-template-columns: 1fr; } .use-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .use-grid { grid-template-columns: 1fr; } }
+
+    /* COMPONENTS */
+    .comp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+    .comp-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
+    .comp-media { background: #fff; height: 240px; padding: 1.5rem; }
+    .comp-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .comp-body { padding: 1.5rem 1.6rem 1.7rem; }
+    .comp-step { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); }
+    .comp-body h3 { font-size: 1.15rem; font-weight: 700; margin: 0.35rem 0 0.6rem; }
+    .comp-body p { font-size: 0.92rem; color: var(--grey-600); line-height: 1.6; }
+    .hero-image.on-card img { background: #fff; border-radius: 18px; padding: 1.5rem; filter: none; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    @media (max-width: 900px) { .comp-grid { grid-template-columns: 1fr; } }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="topbar.css">
+</head>
+<body>
+  <script src="topbar.js"></script>
+
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <img src="brand_assets/GWT Medical logo.png" alt="GWT Medical" />
+    </a>
+    <ul class="nav-links">
+      <li>
+        <a href="#">
+          <span data-i18n="nav-3dprint"></span>
+          <span class="nav-arrow">▼</span>
+        </a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown-item has-submenu">
+            <a href="3d-printeri.html">
+              <span data-i18n="nav-printers"></span>
+              <span class="sub-arrow">›</span>
+            </a>
+            <div class="nav-subdropdown">
+              <a href="rayshape-edge-mini.html">Rayshape Edge Mini</a>
+              <a href="mash-p16l.html">MASH P16L</a>
+            </div>
+          </div>
+          <div class="nav-dropdown-item has-submenu">
+            <a href="3d-print-materijali.html">
+              <span data-i18n="nav-materials"></span>
+              <span class="sub-arrow">›</span>
+            </a>
+            <div class="nav-subdropdown">
+              <div class="nav-subdropdown-item has-subsubmenu">
+                <a href="#">za modele <span class="sub-arrow">›</span></a>
+                <div class="nav-subsubdropdown">
+                  <a href="ultracur3d-dm-4505-n.html">Ultracur3D DM 4505 N</a>
+                </div>
+              </div>
+              <div class="nav-subdropdown-item has-subsubmenu">
+                <a href="#">za zube <span class="sub-arrow">›</span></a>
+                <div class="nav-subsubdropdown">
+                  <a href="saremco-crowntec.html">saremco CROWNTEC</a>
+                  <a href="crs-composite.html">CRS Composite</a>
+                </div>
+              </div>
+              <div class="nav-subdropdown-item has-subsubmenu">
+                <a href="#">za proteze <span class="sub-arrow">›</span></a>
+                <div class="nav-subsubdropdown">
+                  <a href="saremco-denturetec.html">saremco DENTURETEC</a>
+                  <a href="crs-denture.html">CRS Denture</a>
+                  <a href="crs-flexit.html">CRS Flexit (fleksibilna)</a>
+                </div>
+              </div>
+              <div class="nav-subdropdown-item has-subsubmenu">
+                <a href="#">za gingivu <span class="sub-arrow">›</span></a>
+                <div class="nav-subsubdropdown">
+                  <a href="crs-gingiva.html">CRS Gingiva</a>
+                </div>
+              </div>
+              <a href="#">za kirurgiju</a>
+            </div>
+          </div>
+          <a href="#" data-i18n="nav-print-service"></a>
+        </div>
+      </li>
+      <li>
+        <a href="#">
+          <span data-i18n="nav-dentistry"></span>
+          <span class="nav-arrow">▼</span>
+        </a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown-item has-submenu">
+            <a href="adhezija-jetkanje.html">
+              <span data-i18n="nav-adhesion"></span>
+              <span class="sub-arrow">›</span>
+            </a>
+            <div class="nav-subdropdown">
+              <a href="saremco-microid-etchant-gel.html">Saremco microid etchant gel</a>
+              <a href="saremco-cmf-adhesive-system.html">Saremco CMF sustav adhezije</a>
+            </div>
+          </div>
+          <div class="nav-dropdown-item has-submenu">
+            <a href="kompoziti.html">
+              <span data-i18n="nav-composites"></span>
+              <span class="sub-arrow">›</span>
+            </a>
+            <div class="nav-subdropdown">
+              <a href="saremco-els.html">Saremco ELS</a>
+              <a href="saremco-els-flow.html">Saremco ELS Flow</a>
+            </div>
+          </div>
+          <div class="nav-dropdown-item has-submenu">
+            <a href="cementi.html">
+              <span data-i18n="nav-cements"></span>
+              <span class="sub-arrow">›</span>
+            </a>
+            <div class="nav-subdropdown">
+              <a href="saremco-els-duobond.html">Saremco ELS DUOBOND</a>
+              <a href="saremco-els-cem.html">Saremco ELS CEM</a>
+            </div>
+          </div>
+          <a href="primeri.html" data-i18n="nav-primers"></a>
+          <a href="karakterizacija.html" data-i18n="nav-characterization"></a>
+        </div>
+      </li>
+      <li><a href="#" data-i18n="nav-education"></a></li>
+      <li><a href="#" data-i18n="nav-about"></a></li>
+      <li><a href="index.html#contact" class="nav-contact-btn" data-i18n="nav-contact"></a></li>
+      <li>
+        <a href="#">
+          <span id="langLabel">HR</span>
+          <span class="nav-arrow">▼</span>
+        </a>
+        <div class="nav-dropdown lang-dropdown">
+          <a href="#" id="lang-hr" onclick="applyLang('hr'); return false;">HR – Hrvatski</a>
+          <a href="#" id="lang-en" onclick="applyLang('en'); return false;">EN – English</a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <span class="hero-badge" data-i18n="hero-badge"></span>
+      <p class="hero-ref">REF 7555</p>
+      <h1>Saremco CMF<em>adhesive system</em></h1>
+      <p class="hero-tagline" data-i18n="hero-tagline"></p>
+      <div class="hero-free">
+        <span class="hero-free-badge" data-i18n="free1"></span>
+        <span class="hero-free-badge" data-i18n="free2"></span>
+        <span class="hero-free-badge" data-i18n="free3"></span>
+      </div>
+      <a href="mailto:medical@gwt.hr?subject=Upit%20–%20Saremco%20CMF%20sustav%20adhezije" class="hero-cta" data-i18n="hero-cta"></a>
+    </div>
+    <div class="hero-image">
+      <img src="brand_assets/adhesion/cmf-adhesive-system-hero.webp" alt="Saremco CMF sustav adhezije – cmf etch, cmf prime i cmf bond" />
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <div class="highlights">
+    <div class="highlights-grid">
+      <div class="highlight-item"><span class="highlight-icon">🌿</span><h3 data-i18n="hl1-title"></h3><p data-i18n="hl1-desc"></p></div>
+      <div class="highlight-item"><span class="highlight-icon">🛡️</span><h3 data-i18n="hl2-title"></h3><p data-i18n="hl2-desc"></p></div>
+      <div class="highlight-item"><span class="highlight-icon">🔗</span><h3 data-i18n="hl3-title"></h3><p data-i18n="hl3-desc"></p></div>
+      <div class="highlight-item"><span class="highlight-icon">🦷</span><h3 data-i18n="hl4-title"></h3><p data-i18n="hl4-desc"></p></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-label" data-i18n="about-label"></p>
+        <h2 class="section-title" data-i18n="about-title"></h2>
+        <p data-i18n="about-p1"></p>
+        <p data-i18n="about-p2"></p>
+        <div class="about-features">
+          <div class="feature-row"><div class="feature-dot"></div><span data-i18n="feat1"></span></div>
+          <div class="feature-row"><div class="feature-dot"></div><span data-i18n="feat2"></span></div>
+          <div class="feature-row"><div class="feature-dot"></div><span data-i18n="feat3"></span></div>
+          <div class="feature-row"><div class="feature-dot"></div><span data-i18n="feat4"></span></div>
+          <div class="feature-row"><div class="feature-dot"></div><span data-i18n="feat5"></span></div>
+          <div class="feature-row"><div class="feature-dot"></div><span data-i18n="feat6"></span></div>
+          <div class="feature-row"><div class="feature-dot"></div><span data-i18n="feat7"></span></div>
+        </div>
+      </div>
+      <div class="about-image">
+        <img src="brand_assets/adhesion/cmf-adhesive-system-overview.webp" alt="Saremco CMF sustav adhezije – pregled komponenti" />
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section class="section section-alt">
+    <p class="section-label" data-i18n="comp-label"></p>
+    <h2 class="section-title" data-i18n="comp-title"></h2>
+    <p class="section-subtitle" data-i18n="comp-subtitle"></p>
+    <div class="comp-grid">
+      <div class="comp-card"><div class="comp-media"><img src="brand_assets/adhesion/cmf-etch.webp" alt="cmf etch" loading="lazy" /></div><div class="comp-body"><span class="comp-step" data-i18n="comp1-step"></span><h3>cmf etch</h3><p data-i18n="comp1-d"></p></div></div>
+      <div class="comp-card"><div class="comp-media"><img src="brand_assets/adhesion/cmf-prime.webp" alt="cmf prime" loading="lazy" /></div><div class="comp-body"><span class="comp-step" data-i18n="comp2-step"></span><h3>cmf prime</h3><p data-i18n="comp2-d"></p></div></div>
+      <div class="comp-card"><div class="comp-media"><img src="brand_assets/adhesion/cmf-bond.webp" alt="cmf bond" loading="lazy" /></div><div class="comp-body"><span class="comp-step" data-i18n="comp3-step"></span><h3>cmf bond</h3><p data-i18n="comp3-d"></p></div></div>
+    </div>
+  </section>
+
+  <!-- BOND STRENGTH -->
+  <section class="section">
+    <p class="section-label" data-i18n="bond-label"></p>
+    <h2 class="section-title" data-i18n="bond-title"></h2>
+    <div class="bond-grid">
+      <div class="bond-card">
+        <h3 data-i18n="bond-card"></h3>
+        <div class="bond-row"><span data-i18n="bond-dentin"></span><strong>25,7 ± 5,8 MPa</strong></div>
+        <div class="bond-row"><span data-i18n="bond-enamel"></span><strong>30,7 ± 9,1 MPa</strong></div>
+      </div>
+    </div>
+    <p class="bond-note" data-i18n="bond-note"></p>
+  </section>
+
+  <!-- SPECS -->
+  <section class="section section-alt">
+    <div style="text-align:center; margin-bottom: 1rem;">
+      <p class="section-label" data-i18n="specs-label"></p>
+      <h2 class="section-title" style="margin: 0 auto;" data-i18n="specs-title"></h2>
+    </div>
+    <div class="specs-wrap">
+      <table class="specs-table">
+        <tbody>
+          <tr><td data-i18n="spec1-label"></td><td data-i18n="spec1-val"></td></tr>
+          <tr><td data-i18n="spec2-label"></td><td data-i18n="spec2-val"></td></tr>
+          <tr><td data-i18n="spec3-label"></td><td data-i18n="spec3-val"></td></tr>
+          <tr><td data-i18n="spec4-label"></td><td data-i18n="spec4-val"></td></tr>
+          <tr><td data-i18n="spec5-label"></td><td data-i18n="spec5-val"></td></tr>
+          <tr><td data-i18n="spec6-label"></td><td data-i18n="spec6-val"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2 data-i18n="cta-title"></h2>
+    <p data-i18n="cta-desc"></p>
+    <a href="mailto:medical@gwt.hr?subject=Upit%20–%20Saremco%20CMF%20sustav%20adhezije" class="cta-btn" data-i18n="cta-btn"></a>
+    <p class="cta-note" data-i18n="cta-note"></p>
+  </section>
+
+  <footer>
+    <div class="footer-main">
+      <div class="footer-col">
+        <strong>GWT d.o.o.</strong>
+        <span>Voćarska 48</span>
+        <span>HR-10000 Zagreb</span>
+        <a href="mailto:medical@gwt.hr">medical@gwt.hr</a>
+      </div>
+      <div class="footer-col">
+        <a href="#" data-i18n="footer-terms"></a>
+        <a href="#" data-i18n="footer-privacy"></a>
+        <a href="#" data-i18n="footer-impressum"></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-logo">
+        <img src="brand_assets/Footer logo.png" alt="GWT Medical – Saremco Authorized Distributor" />
+      </div>
+      <p class="footer-copy" data-i18n="footer-copy"></p>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      hr: {
+        'nav-3dprint':'Dental 3D Print','nav-printers':'3D Printeri','nav-materials':'Dentalne smole','nav-print-service':'Usluga 3D printa',
+        'nav-dentistry':'Stomatologija','nav-adhesion':'Adhezija/jetkanje','nav-composites':'Kompoziti (bez TEGDMA, HEMA)',
+        'nav-cements':'Cementi','nav-primers':'Primeri','nav-characterization':'Karakterizacija',
+        'nav-models-resin':'Smole za modele','nav-surgical-resin':'Smole za kirurške vodilice',
+        'nav-services':'Usluge','nav-education':'Edukacija','nav-about':'O nama','nav-support':'Podrška','nav-contact':'Kontakt',
+        'cta-btn':'Pošaljite upit',
+        'cta-note':'ili nam pišite na medical@gwt.hr',
+        'footer-copy':'© 2026 GWT Medical. Sva prava pridržana.',
+        'footer-terms':'Uvjeti korištenja','footer-privacy':'Zaštita privatnosti','footer-impressum':'Impressum',
+        'footer-link1':'Početna',
+        'footer-link3':'Kontakt',
+        'specs-label':'Specifikacije',
+        'specs-title':'Tehnički podaci',
+        'about-label':'O proizvodu',
+        'hero-cta':'Zatražite ponudu →',
+        'hero-badge':'Trokomponentni adhezivni sustav',
+        'hero-tagline':'Adhezivni sustav za tehniku totalnog jetkanja: odgovarajući gel za jetkanje, primer i bond. Nježan prema zubnom tkivu, s izvrsnim rubnim brtvljenjem i čvrstoćom veze na caklini i dentinu.',
+        'free1':'bez TEGDMA',
+        'free2':'bez HEMA',
+        'free3':'bez BisGMA',
+        'hl1-title':'Nježan tretman',
+        'hl1-desc':'Viši pH gela za jetkanje za nježniji tretman zubnog tkiva.',
+        'hl2-title':'Zaštita kolagena',
+        'hl2-desc':'Manji rizik od isušivanja i kolapsa kolagenih vlakana.',
+        'hl3-title':'Snažna veza',
+        'hl3-desc':'Izvrsno rubno brtvljenje i visoka čvrstoća veze na caklini i dentinu.',
+        'hl4-title':'Bez postoperativne osjetljivosti',
+        'hl4-desc':'Nježan prema zubnoj pulpi.',
+        'about-title':'Tri komponente, jedan pouzdan sustav',
+        'about-p1':'Saremco CMF sustav adhezije trokomponentni je adheziv koji se sastoji od odgovarajućeg gela za jetkanje te primera i bonda. Gel za jetkanje saremco cmf etch idealan je za nježan tretman zahvaljujući optimalnoj kiselosti, a zbog izvrsnog vlaženja smanjen je rizik od isušivanja i kolapsa kolagenih vlakana.',
+        'about-p2':'Niskoviskozni primer osigurava izvrsno prodiranje u dentinske tubuluse, a staklom punjeni bond srednje viskoznosti može se nanijeti kao „liner bond”. Rezultat je dobro rubno brtvljenje i čvrstoća veze na caklini i dentinu, uz ciljanu aplikaciju zahvaljujući tankoj aplikacijskoj igli.',
+        'feat1':'Nježan tretman zahvaljujući višoj pH vrijednosti',
+        'feat2':'Smanjen rizik za kolagena vlakna',
+        'feat3':'Izvrsno rubno brtvljenje i čvrstoća veze',
+        'feat4':'Tehnika totalnog jetkanja',
+        'feat5':'Bez TEGDMA, HEMA i BisGMA',
+        'feat6':'Pouzdano brtvljenje zahvaljujući dobrom vlaženju i prodiranju',
+        'feat7':'Prevencija postoperativne osjetljivosti (nježan prema zubnoj pulpi)',
+        'comp-label':'Komponente sustava',
+        'comp-title':'Jetkanje, primer i bond',
+        'comp-subtitle':'Sve što je potrebno za adhezivni postupak u tehnici totalnog jetkanja.',
+        'comp1-step':'Korak 1 · Jetkanje',
+        'comp1-d':'Nježni gel za jetkanje optimalne kiselosti. Vlaži caklinu i dentin bez kapanja i razlijevanja, a tanka igla omogućuje ciljanu aplikaciju.',
+        'comp2-step':'Korak 2 · Primer',
+        'comp2-d':'Niskoviskozni primer koji osigurava izvrsno prodiranje u dentinske tubuluse.',
+        'comp3-step':'Korak 3 · Bond',
+        'comp3-d':'Staklom punjeni bond srednje viskoznosti koji se može nanijeti kao „liner bond”.',
+        'bond-label':'Čvrstoća veze',
+        'bond-title':'Dokazana snaga veze',
+        'bond-card':'Saremco CMF sustav adhezije',
+        'bond-dentin':'Dentin',
+        'bond-enamel':'Caklina',
+        'bond-note':'Izvor: J. Munck i B. Van Meerbeek, Leuven (podaci proizvođača).',
+        'spec1-label':'Tip materijala',
+        'spec1-val':'Trokomponentni adhezivni sustav (gel za jetkanje, primer, bond)',
+        'spec2-label':'Tehnika',
+        'spec2-val':'Totalno jetkanje',
+        'spec3-label':'Sadržaj',
+        'spec3-val':'cmf etch, cmf prime, cmf bond',
+        'spec4-label':'Čvrstoća veze',
+        'spec4-val':'Dentin 25,7 ± 5,8 MPa · Caklina 30,7 ± 9,1 MPa',
+        'spec5-label':'REF broj',
+        'spec5-val':'REF 7555',
+        'spec6-label':'Bez',
+        'spec6-val':'TEGDMA, HEMA, BisGMA',
+        'cta-title':'Zainteresirani za Saremco CMF sustav adhezije?',
+        'cta-desc':'Kontaktirajte nas za narudžbu, uzorke ili više informacija o proizvodu.',
+      },
+      en: {
+        'nav-3dprint':'Dental 3D Print','nav-printers':'3D Printers','nav-materials':'3D Print Materials','nav-print-service':'3D Printing Service',
+        'nav-dentistry':'Dentistry','nav-adhesion':'Adhesion/Etching','nav-composites':'Composites (TEGDMA, HEMA-free)',
+        'nav-cements':'Cements','nav-primers':'Primers','nav-characterization':'Characterization',
+        'nav-models-resin':'Model Resins','nav-surgical-resin':'Surgical Guide Resins',
+        'nav-services':'Services','nav-education':'Education','nav-about':'About Us','nav-support':'Support','nav-contact':'Contact',
+        'cta-btn':'Send an Inquiry',
+        'cta-note':'or write to us at medical@gwt.hr',
+        'footer-copy':'© 2026 GWT Medical. All rights reserved.',
+        'footer-terms':'Terms of Use','footer-privacy':'Privacy Policy','footer-impressum':'Impressum',
+        'footer-link1':'Home',
+        'footer-link3':'Contact',
+        'specs-label':'Specifications',
+        'specs-title':'Technical Data',
+        'about-label':'About the Product',
+        'hero-cta':'Request a Quote →',
+        'hero-badge':'Three-component adhesive system',
+        'hero-tagline':'Adhesive system for the total-etch technique: matching etching gel, primer and bond. Gentle on tooth tissue, with excellent marginal seal and bond strength on enamel and dentine.',
+        'free1':'TEGDMA-free',
+        'free2':'HEMA-free',
+        'free3':'BisGMA-free',
+        'hl1-title':'Gentle treatment',
+        'hl1-desc':'Higher pH etching gel for gentler treatment of tooth tissue.',
+        'hl2-title':'Collagen protection',
+        'hl2-desc':'Reduced risk of desiccation and collapse of the collagen fibres.',
+        'hl3-title':'Strong bond',
+        'hl3-desc':'Excellent marginal seal and high bond strength on enamel and dentine.',
+        'hl4-title':'No post-op sensitivity',
+        'hl4-desc':'Gentle to the dental pulp.',
+        'about-title':'Three Components, One Reliable System',
+        'about-p1':'The Saremco CMF adhesive system is a three-component adhesive consisting of a matching etching gel, primer and bond. saremco cmf etch is ideal for gentle treatment thanks to its optimal acidity, and its excellent wetting reduces the risk of desiccation and collapse of the collagen fibres.',
+        'about-p2':'The low-viscosity primer provides excellent penetration into the dentinal tubules, and the glass-filled, medium-viscosity bond can be applied as a "liner bond". The result is a good marginal seal and bond strength on enamel and dentine, with targeted application thanks to the thin application needle.',
+        'feat1':'Gentle treatment thanks to increased pH value',
+        'feat2':'Reduced risk to the collagen fibres',
+        'feat3':'Excellent marginal seal and bond strength',
+        'feat4':'Total-etch technique',
+        'feat5':'Free of TEGDMA, HEMA and BisGMA',
+        'feat6':'Reliable seal thanks to good wetting and penetration',
+        'feat7':'Prevention of post-operative sensitivity (gentle to the dental pulp)',
+        'comp-label':'System Components',
+        'comp-title':'Etch, Prime and Bond',
+        'comp-subtitle':'Everything you need for the total-etch adhesive procedure.',
+        'comp1-step':'Step 1 · Etch',
+        'comp1-d':'Gentle etching gel with optimal acidity. Wets enamel and dentine without dripping or flowing, and the thin needle allows targeted application.',
+        'comp2-step':'Step 2 · Prime',
+        'comp2-d':'Low-viscosity primer that provides excellent penetration into the dentinal tubules.',
+        'comp3-step':'Step 3 · Bond',
+        'comp3-d':'Glass-filled, medium-viscosity bond that can be applied as a "liner bond".',
+        'bond-label':'Bond Strength',
+        'bond-title':'Proven Bond Strength',
+        'bond-card':'Saremco CMF adhesive system',
+        'bond-dentin':'Dentine',
+        'bond-enamel':'Enamel',
+        'bond-note':'Source: J. Munck and B. Van Meerbeek, Leuven (manufacturer data).',
+        'spec1-label':'Material Type',
+        'spec1-val':'Three-component adhesive system (etching gel, primer, bond)',
+        'spec2-label':'Technique',
+        'spec2-val':'Total etch',
+        'spec3-label':'Contents',
+        'spec3-val':'cmf etch, cmf prime, cmf bond',
+        'spec4-label':'Bond Strength',
+        'spec4-val':'Dentine 25.7 ± 5.8 MPa · Enamel 30.7 ± 9.1 MPa',
+        'spec5-label':'REF Number',
+        'spec5-val':'REF 7555',
+        'spec6-label':'Free from',
+        'spec6-val':'TEGDMA, HEMA, BisGMA',
+        'cta-title':'Interested in the Saremco CMF adhesive system?',
+        'cta-desc':'Contact us for orders, samples, or more product information.',
+      }
+    };
+    let currentLang = 'hr';
+    function applyLang(lang) {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (translations[lang][key] !== undefined) el.innerHTML = translations[lang][key];
+      });
+      document.documentElement.lang = lang;
+      document.getElementById('langLabel').textContent = lang.toUpperCase();
+      document.getElementById('lang-hr').classList.toggle('lang-active', lang === 'hr');
+      document.getElementById('lang-en').classList.toggle('lang-active', lang === 'en');
+      currentLang = lang;
+    }
+    applyLang('hr');
+  </script>
+  <script>
+  (function(){
+    var timer=null, active=null;
+    function open(item){
+      if(timer){clearTimeout(timer);timer=null;}
+      if(active && active!==item) active.classList.remove('ssm-open');
+      active=item; item.classList.add('ssm-open');
+    }
+    function close(item){
+      timer=setTimeout(function(){
+        item.classList.remove('ssm-open');
+        if(active===item) active=null;
+        timer=null;
+      },400);
+    }
+    document.querySelectorAll('.has-subsubmenu').forEach(function(item){
+      var dd=item.querySelector('.nav-subsubdropdown');
+      item.addEventListener('mouseenter',function(){open(item);});
+      item.addEventListener('mouseleave',function(){close(item);});
+      if(dd){
+        dd.addEventListener('mouseenter',function(){open(item);});
+        dd.addEventListener('mouseleave',function(){close(item);});
+      }
+    });
+  })();
+  </script>
+  <!-- WHATSAPP SUPPORT -->
+  <style>
+    .wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 1500; width: 58px; height: 58px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.25); transition: transform 0.2s, box-shadow 0.2s; text-decoration: none; }
+    .wa-float:hover { transform: scale(1.08); box-shadow: 0 10px 28px rgba(0,0,0,0.3); }
+    .wa-float svg { width: 32px; height: 32px; fill: #fff; }
+    .wa-tip { position: absolute; right: 70px; top: 50%; transform: translateY(-50%); background: #fff; color: #111827; font-size: 0.85rem; font-weight: 600; padding: 0.45rem 0.8rem; border-radius: 8px; white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,0.15); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    .wa-float:hover .wa-tip { opacity: 1; }
+    @media (max-width: 600px) { .wa-float { right: 16px; bottom: 16px; width: 54px; height: 54px; } .wa-tip { display: none; } }
+  </style>
+  <a class="wa-float" id="wa-float" href="https://wa.me/385976107576" target="_blank" rel="noopener" aria-label="WhatsApp" data-product="Saremco CMF adhesive system">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    <span class="wa-tip" id="wa-tip">Podrška putem WhatsAppa</span>
+  </a>
+  <script>
+  (function(){
+    var a = document.getElementById('wa-float'), tip = document.getElementById('wa-tip');
+    function lang(){ return (typeof currentLang !== 'undefined' && currentLang === 'en') ? 'en' : 'hr'; }
+    function update(){
+      var en = lang() === 'en', p = a.dataset.product;
+      var msg = en ? (p ? 'Hello, I have a question about ' + p + '.' : 'Hello, I have a question about ')
+                   : (p ? 'Pozdrav, imam pitanje vezano uz ' + p + '.' : 'Pozdrav, imam pitanje vezano uz ');
+      a.href = 'https://wa.me/385976107576?text=' + encodeURIComponent(msg);
+      tip.textContent = en ? 'Support via WhatsApp' : 'Podrška putem WhatsAppa';
+    }
+    a.addEventListener('mouseenter', update);
+    a.addEventListener('focus', update);
+    a.addEventListener('touchstart', update, { passive: true });
+    update();
+  })();
+  </script>
+</body>
+</html>
