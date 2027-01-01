@@ -109,6 +109,13 @@
       .ifu-search input { height: 54px; font-size: 1rem; }
     }
 
+    /* Full-width wave background: always spans the full viewport width, anchored to the bottom */
+    .ifu-page { position: relative; min-height: calc(100vh - var(--topbar-h, 36px)); display: flex; flex-direction: column; background-color: #fff; background-image: url('brand_assets/ifu-wave.webp'); background-repeat: no-repeat; background-position: center bottom; background-size: max(100%, 900px) auto; padding-bottom: max(27.5vw, 250px); }
+    .ifu-page .ifu-body { flex: 1; width: 100%; min-height: 0; padding-bottom: 32px; }
+    .ifu-group { background: rgba(255,255,255,0.92); border-radius: 14px; padding: 1rem 1.25rem 0.25rem; box-shadow: 0 6px 24px rgba(0,74,173,0.08); }
+    .ifu-group .ifu-row:last-child { border-bottom: none; }
+    .ifu-hero { background: transparent !important; }
+
     /* FOOTER */
     footer { background: #033F8F; color: rgba(255,255,255,0.7); padding: 48px 5%; }
     .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
@@ -249,6 +256,7 @@
     </ul>
   </nav>
 
+  <div class="ifu-page">
   <section class="ifu-hero">
     <h1 data-i18n="page-title"></h1>
     <p data-i18n="ifu-intro"></p>
@@ -263,6 +271,7 @@
     <p class="ifu-count" id="ifuCount" aria-live="polite"></p>
     <div id="ifuList"></div>
   </main>
+  </div>
 
   <footer>
     <div class="footer-main">
