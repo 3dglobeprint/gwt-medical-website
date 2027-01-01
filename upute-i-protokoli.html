@@ -122,6 +122,17 @@
     .ifu-group .ifu-row:last-child { border-bottom: none; }
     .ifu-hero { background: transparent !important; }
 
+    /* Results panel typography: same face/weight/colour as the intro line */
+    .ifu-body, .ifu-body * { font-family: 'Albert Sans', 'Segoe UI', system-ui, sans-serif; font-weight: 400; }
+    .ifu-body { color: rgba(3,63,143,0.8); }
+    .ifu-hero .ifu-body .ifu-count, .ifu-body .ifu-brand, .ifu-body .ifu-meta, .ifu-body .ifu-soon { color: rgba(3,63,143,0.8); }
+    .ifu-body .ifu-name { color: #033F8F; font-size: 1.12rem; }
+    .ifu-body .ifu-group h2 { color: #033F8F; letter-spacing: 0.12em; }
+    .ifu-body .ifu-btn-ghost { color: #033F8F; }
+    .ifu-body .ifu-icon { color: #033F8F; }
+    .ifu-ref { display: inline-flex; align-items: center; gap: 0.4rem; color: #033F8F !important; }
+    .ifu-dot { width: 8px; height: 8px; background: #22C55E; border-radius: 50%; flex-shrink: 0; }
+
     /* FOOTER */
     footer { background: #033F8F; color: rgba(255,255,255,0.7); padding: 48px 5%; }
     .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
@@ -415,7 +426,7 @@
       var name = it[currentLang];
       var nameHtml = hl(name, toks);
       if (it.page) nameHtml = '<a href="' + it.page + '" title="' + esc(t('ifu-product')) + '">' + nameHtml + '</a>';
-      var meta = '<span class="ifu-ref">REF ' + hl(it.ref, toks) + '</span>';
+      var meta = '<span class="ifu-ref"><span class="ifu-dot"></span>REF ' + hl(it.ref, toks) + '</span>';
       if (it.pdf) meta += '<span>PDF · ' + (it.kb >= 1024 ? (it.kb/1024).toFixed(1).replace('.', currentLang==='hr'?',':'.') + ' MB' : it.kb + ' KB') + '</span>';
       var actions = it.pdf
         ? '<a class="ifu-btn ifu-btn-primary" href="' + it.pdf + '" download="saremco-' + it.ref + '-' + it.pdf.split('/').pop() + '">' + ICON_DL + t('ifu-download') + '</a>' +
