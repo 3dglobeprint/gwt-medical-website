@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" sizes="32x32" href="brand_assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="brand_assets/favicon-64.png" />
+  <link rel="shortcut icon" href="brand_assets/favicon-32.png" />
+  <title>Upute i protokoli – GWT Medical</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #004AAD; --blue-dark: #003580; --blue-light: #1A6DD4;
+      --blue-pale: #EBF2FF; --white: #FFFFFF;
+      --grey-100: #F4F7FB; --grey-200: #E2EAF4; --grey-600: #5A6A7E;
+      --text: #111827; --radius: 12px;
+      --shadow: 0 4px 24px rgba(0,74,173,0.10);
+      --shadow-lg: 0 12px 48px rgba(0,74,173,0.16);
+    }
+    html { scroll-behavior: smooth; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', system-ui, sans-serif; }
+    body { font-family: 'Albert Sans', 'Segoe UI', system-ui, -apple-system, sans-serif; color: var(--text); background: var(--white); line-height: 1.6; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--blue); display: flex; align-items: center; justify-content: space-between; padding: 0 5%; height: 72px; box-shadow: 0 2px 16px rgba(0,0,0,0.18); }
+    .nav-logo { height: 72px; overflow: hidden; display: flex; align-items: center; }
+    .nav-logo img { height: 179px; display: block; flex-shrink: 0; }
+    .nav-links { display: flex; gap: 0.2rem; list-style: none; align-items: center; }
+    .nav-links > li { position: relative; }
+    .nav-links > li > a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.88rem; font-weight: 500; letter-spacing: 0.02em; transition: color 0.2s; display: flex; align-items: center; gap: 0.3rem; padding: 0.4rem 0.75rem; border-radius: 6px; white-space: nowrap; }
+    .nav-links > li > a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .nav-arrow { font-size: 0.6rem; opacity: 0.75; transition: transform 0.2s; flex-shrink: 0; }
+    .nav-links > li:hover .nav-arrow { transform: rotate(180deg); }
+    .nav-dropdown { position: absolute; top: 100%; left: 0; background: #fff; border-radius: 10px; box-shadow: 0 8px 32px rgba(0,74,173,0.18); min-width: 210px; opacity: 0; pointer-events: none; transform: translateY(-4px); transition: opacity 0.2s, transform 0.2s; z-index: 200; padding: 0.4rem; padding-top: 0.6rem; border: 1px solid var(--grey-200); }
+    .nav-links > li:hover .nav-dropdown, .nav-links > li:focus-within .nav-dropdown { opacity: 1; pointer-events: all; transform: translateY(0); }
+    .nav-dropdown a { display: block; padding: 0.65rem 1rem; color: var(--text); text-decoration: none; font-size: 0.875rem; font-weight: 500; border-radius: 7px; transition: background 0.15s, color 0.15s; white-space: nowrap; }
+    .nav-dropdown a:hover { background: var(--blue-pale); color: var(--blue); }
+    .nav-contact-btn { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff !important; padding: 0.4rem 1rem !important; border-radius: 6px; transition: background 0.2s !important; }
+    .nav-contact-btn:hover { background: rgba(255,255,255,0.25) !important; }
+    .lang-dropdown { left: auto !important; right: 0; }
+    .lang-active { color: var(--blue) !important; background: var(--blue-pale) !important; }
+    .nav-dropdown-item { position: relative; }
+    .nav-dropdown-item > a { display: flex; justify-content: space-between; align-items: center; }
+    .sub-arrow { font-size: 1rem; opacity: 0.5; margin-left: 0.5rem; }
+    .nav-subdropdown { position: absolute; left: 100%; top: 0; background: #fff; border-radius: 10px; box-shadow: 0 8px 32px rgba(0,74,173,0.18); min-width: 200px; opacity: 0; pointer-events: none; transform: translateX(-6px); transition: opacity 0.2s, transform 0.2s; z-index: 300; padding: 0.4rem; border: 1px solid var(--grey-200); }
+    .has-submenu:hover .nav-subdropdown { opacity: 1; pointer-events: all; transform: translateX(0); }
+    .nav-subdropdown-item { position: relative; }
+    .nav-subdropdown-item > a { display: flex; justify-content: space-between; align-items: center; }
+    .nav-subsubdropdown { position: absolute; left: 100%; top: 0; background: #fff; border-radius: 10px; box-shadow: 0 8px 32px rgba(0,74,173,0.18); min-width: 200px; opacity: 0; visibility: hidden; transform: translateX(-6px); transition: opacity 0.15s 0.15s, transform 0.15s 0.15s, visibility 0s 0.3s; z-index: 400; padding: 0.4rem; border: 1px solid var(--grey-200); }
+    .has-subsubmenu:hover .nav-subsubdropdown, .has-subsubmenu.ssm-open .nav-subsubdropdown { opacity: 1; visibility: visible; transform: translateX(0); transition: opacity 0.15s, transform 0.15s, visibility 0s; }
+    .lang-select { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.35); color: #fff; padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; cursor: pointer; transition: background 0.2s; appearance: none; -webkit-appearance: none; outline: none; font-family: inherit; }
+    .lang-select option { background: var(--blue); color: #fff; font-weight: 700; }
+    .lang-select:hover { background: rgba(255,255,255,0.25); }
+
+    /* PAGE HERO */
+    .page-hero { background: var(--blue); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 5% 80px; }
+    .page-hero h1 { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; color: #fff; margin-bottom: 1rem; line-height: 1.15; }
+    .page-hero p { color: rgba(255,255,255,0.65); font-size: 1.05rem; margin-bottom: 2.5rem; }
+    .back-link { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; font-weight: 500; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
+    .back-link:hover { color: #fff; border-color: rgba(255,255,255,0.8); }
+
+    /* IFU PAGE */
+    .ifu-hero { background: var(--blue); padding: calc(72px + var(--topbar-h, 36px) + 56px) 5% 64px; text-align: center; }
+    .ifu-hero h1 { font-family: 'Albert Sans', system-ui, sans-serif; font-weight: 400; font-size: clamp(2.2rem, 4.5vw, 3.4rem); color: #fff; line-height: 1.15; margin-bottom: 0.8rem; }
+    .ifu-hero p { color: rgba(255,255,255,0.75); font-size: 1.05rem; max-width: 640px; margin: 0 auto 2.2rem; }
+    .ifu-search { position: relative; max-width: 720px; margin: 0 auto; }
+    .ifu-search svg { position: absolute; left: 1.25rem; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; stroke: var(--grey-600); fill: none; stroke-width: 2; pointer-events: none; }
+    .ifu-search input { width: 100%; height: 60px; border: none; border-radius: 999px; padding: 0 3.5rem 0 3.5rem; font: inherit; font-size: 1.05rem; color: var(--text); background: #fff; box-shadow: 0 10px 32px rgba(0,0,0,0.18); outline: none; }
+    .ifu-search input:focus { box-shadow: 0 10px 32px rgba(0,0,0,0.18), 0 0 0 4px #b5deff; }
+    .ifu-search input::-webkit-search-cancel-button { display: none; }
+    .ifu-clear { position: absolute; right: 0.9rem; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: none; border-radius: 50%; background: var(--grey-100); color: var(--grey-600); font-size: 1.1rem; cursor: pointer; display: none; align-items: center; justify-content: center; }
+    .ifu-clear:hover { background: var(--grey-200); color: var(--text); }
+    .ifu-search.has-value .ifu-clear { display: flex; }
+
+    .ifu-body { max-width: 1040px; margin: 0 auto; padding: 48px 5% 96px; min-height: 50vh; }
+    .ifu-count { color: var(--grey-600); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .ifu-group { margin-bottom: 2.5rem; }
+    .ifu-group h2 { font-family: 'Albert Sans', system-ui, sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); padding-bottom: 0.6rem; border-bottom: 2px solid var(--blue-pale); margin-bottom: 0.4rem; }
+    .ifu-row { display: flex; align-items: center; gap: 1.25rem; padding: 1rem 0.25rem; border-bottom: 1px solid var(--grey-200); }
+    .ifu-icon { flex-shrink: 0; width: 44px; height: 52px; border-radius: 6px; background: var(--blue-pale); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.04em; }
+    .ifu-row.no-pdf .ifu-icon { background: var(--grey-100); color: #9AA7B8; }
+    .ifu-info { flex: 1; min-width: 0; }
+    .ifu-brand { font-size: 0.75rem; color: var(--grey-600); text-transform: lowercase; letter-spacing: 0.02em; }
+    .ifu-name { font-size: 1.08rem; font-weight: 600; color: var(--text); line-height: 1.3; }
+    .ifu-name a { color: inherit; text-decoration: none; }
+    .ifu-name a:hover { color: var(--blue); text-decoration: underline; }
+    .ifu-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.3rem; font-size: 0.82rem; color: var(--grey-600); }
+    .ifu-ref { font-weight: 700; color: var(--blue); background: var(--blue-pale); padding: 0.05rem 0.5rem; border-radius: 4px; }
+    .ifu-row mark { background: #FFE58A; color: inherit; border-radius: 2px; padding: 0 1px; }
+    .ifu-actions { display: flex; gap: 0.6rem; flex-shrink: 0; }
+    .ifu-btn { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.6rem 1.1rem; border-radius: 8px; font-size: 0.88rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+    .ifu-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+    .ifu-btn-primary { background: var(--blue); color: #fff; border: 1px solid var(--blue); }
+    .ifu-btn-primary:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+    .ifu-btn-ghost { background: #fff; color: var(--blue); border: 1px solid var(--grey-200); }
+    .ifu-btn-ghost:hover { border-color: var(--blue); }
+    .ifu-soon { font-size: 0.85rem; color: var(--grey-600); font-style: italic; padding: 0.6rem 0; }
+    .ifu-empty { text-align: center; padding: 64px 1rem; color: var(--grey-600); }
+    .ifu-empty strong { display: block; font-size: 1.15rem; color: var(--text); margin-bottom: 0.4rem; }
+    .ifu-empty a { color: var(--blue); }
+    @media (max-width: 680px) {
+      .ifu-row { flex-wrap: wrap; gap: 0.9rem; }
+      .ifu-actions { width: 100%; padding-left: calc(44px + 0.9rem); }
+      .ifu-icon { width: 38px; height: 46px; }
+      .ifu-search input { height: 54px; font-size: 1rem; }
+    }
+
+    /* FOOTER */
+    footer { background: #033F8F; color: rgba(255,255,255,0.7); padding: 48px 5%; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-main { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem; padding-bottom: 2rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.15); }
+    .footer-col { display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.9rem; min-width: 180px; }
+    .footer-col strong { color: #fff; font-weight: 700; }
+    .footer-col a { color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.2s; }
+    .footer-col a:hover { color: #fff; }
+    @media (max-width: 600px) { .footer-main { flex-direction: column; gap: 1.5rem; } }
+    .footer-logo { }
+    .footer-logo img { height: 31px; display: block; }
+    .footer-copy { font-size: 0.85rem; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: #fff; }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="topbar.css">
+</head>
+<body>
+  <script src="topbar.js"></script>
+
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <img src="brand_assets/GWT Medical logo.png" alt="GWT Medical" />
+    </a>
+    <ul class="nav-links">
+      <li>
+        <a href="#">
+          <span data-i18n="nav-3dprint"></span>
+          <span class="nav-arrow">▼</span>
+        </a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown-item has-submenu">
+            <a class="nav-label" tabindex="0">
+              <span data-i18n="nav-printers"></span>
+              <span class="sub-arrow">›</span>
+            </a>
+            <div class="nav-subdropdown">
+              <a href="rayshape-edge-mini.html">Rayshape Edge Mini</a>
+              <a href="mash-p16l.html">MASH P16L</a>
+            </div>
+          </div>
+          <div class="nav-dropdown-item has-submenu">
+            <a class="nav-label" tabindex="0">
+              <span data-i18n="nav-materials"></span>
+              <span class="sub-arrow">›</span>
+            </a>
+            <div class="nav-subdropdown">
+              <div class="nav-subdropdown-item has-subsubmenu">
+                <a class="nav-label" tabindex="0">za modele <span class="sub-arrow">›</span></a>
+                <div class="nav-subsubdropdown">
+                  <a href="ultracur3d-dm-4505-n.html">Ultracur3D DM 4505 N</a>
+                </div>
+              </div>
+              <div class="nav-subdropdown-item has-subsubmenu">
+                <a class="nav-label" tabindex="0">za zube <span class="sub-arrow">›</span></a>
+                <div class="nav-subsubdropdown">
+                  <a href="saremco-crowntec.html">saremco CROWNTEC</a>
+                  <a href="crs-composite.html">CRS Composite</a>
+                </div>
+              </div>
+              <div class="nav-subdropdown-item has-subsubmenu">
+                <a class="nav-label" tabindex="0">za proteze <span class="sub-arrow">›</span></a>
+                <div class="nav-subsubdropdown">
+                  <a href="saremco-denturetec.html">saremco DENTURETEC</a>
+                  <a href="crs-denture.html">CRS Denture</a>
+                  <a href="crs-flexit.html">CRS Flexit (fleksibilna)</a>
+                </div>
+              </div>
+              <div class="nav-subdropdown-item has-subsubmenu">
+                <a class="nav-label" tabindex="0">za gingivu <span class="sub-arrow">›</span></a>
+                <div class="nav-subsubdropdown">
+                  <a href="crs-gingiva.html">CRS Gingiva</a>
+                </div>
+              </div>
+              <a href="#">za kirurgiju</a>
+            </div>
+          </div>
+          <a href="#" data-i18n="nav-print-service"></a>
+        </div>
+      </li>
+      <li>
+        <a href="#">
+          <span data-i18n="nav-dentistry"></span>
+          <span class="nav-arrow">▼</span>
+        </a>
+        <div class="nav-dropdown">
+          <div class="nav-dropdown-item has-submenu">
+            <a class="nav-label" tabindex="0">
+              <span data-i18n="nav-adhesion"></span>
+              <span class="sub-arrow">›</span>
+            </a>
+            <div class="nav-subdropdown">
+              <a href="saremco-microid-etchant-gel.html">Saremco microid etchant gel</a>
+              <a href="saremco-cmf-adhesive-system.html">Saremco CMF sustav adhezije</a>
+            </div>
+          </div>
+          <div class="nav-dropdown-item has-submenu">
+            <a class="nav-label" tabindex="0">
+              <span data-i18n="nav-composites"></span>
+              <span class="sub-arrow">›</span>
+            </a>
+            <div class="nav-subdropdown">
+              <a href="saremco-els.html">Saremco ELS</a>
+              <a href="saremco-els-flow.html">Saremco ELS Flow</a>
+            </div>
+          </div>
+          <div class="nav-dropdown-item has-submenu">
+            <a class="nav-label" tabindex="0">
+              <span data-i18n="nav-cements"></span>
+              <span class="sub-arrow">›</span>
+            </a>
+            <div class="nav-subdropdown">
+              <a href="saremco-els-duobond.html">Saremco ELS DUOBOND</a>
+              <a href="saremco-els-cem.html">Saremco ELS CEM</a>
+            </div>
+          </div>
+          <a href="primeri.html" data-i18n="nav-primers"></a>
+          <a href="karakterizacija.html" data-i18n="nav-characterization"></a>
+        </div>
+      </li>
+      <li><a href="#" data-i18n="nav-education"></a></li>
+      <li><a href="#" data-i18n="nav-about"></a></li>
+      <li><a href="index.html#contact" class="nav-contact-btn" data-i18n="nav-contact"></a></li>
+      <li>
+        <a href="#">
+          <span id="langLabel">HR</span>
+          <span class="nav-arrow">▼</span>
+        </a>
+        <div class="nav-dropdown lang-dropdown">
+          <a href="#" id="lang-hr" onclick="applyLang('hr'); return false;">HR – Hrvatski</a>
+          <a href="#" id="lang-en" onclick="applyLang('en'); return false;">EN – English</a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+
+  <section class="ifu-hero">
+    <h1 data-i18n="page-title"></h1>
+    <p data-i18n="ifu-intro"></p>
+    <div class="ifu-search" id="ifuSearchWrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="ifuSearch" autocomplete="off" spellcheck="false" data-i18n-ph="ifu-placeholder" />
+      <button type="button" class="ifu-clear" id="ifuClear" aria-label="×">×</button>
+    </div>
+  </section>
+
+  <main class="ifu-body">
+    <p class="ifu-count" id="ifuCount" aria-live="polite"></p>
+    <div id="ifuList"></div>
+  </main>
+
+  <footer>
+    <div class="footer-main">
+      <div class="footer-col">
+        <strong>GWT d.o.o.</strong>
+        <span>Voćarska 48</span>
+        <span>HR-10000 Zagreb</span>
+        <a href="mailto:medical@gwt.hr">medical@gwt.hr</a>
+      </div>
+      <div class="footer-col">
+        <a href="#" data-i18n="footer-terms"></a>
+        <a href="#" data-i18n="footer-privacy"></a>
+        <a href="#" data-i18n="footer-impressum"></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-logo">
+        <img src="brand_assets/Footer logo.png" alt="GWT Medical – Saremco Authorized Distributor" />
+      </div>
+      <p class="footer-copy" data-i18n="footer-copy"></p>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      hr: {
+        'nav-3dprint':'Dental 3D Print','nav-printers':'3D Printeri','nav-materials':'Dentalne smole','nav-print-service':'Usluga 3D printa',
+        'nav-dentistry':'Stomatologija','nav-adhesion':'Adhezija/jetkanje','nav-composites':'Kompoziti (bez TEGDMA, HEMA)',
+        'nav-cements':'Cementi','nav-primers':'Primeri','nav-characterization':'Karakterizacija',
+        'nav-models-resin':'Smole za modele','nav-surgical-resin':'Smole za kirurške vodilice','nav-services':'Usluge','nav-education':'Edukacija','nav-about':'O nama','nav-support':'Podrška','nav-contact':'Kontakt',
+        'page-title':'Upute i protokoli',
+        'ifu-intro':'Upute za uporabu (IFU) za sve proizvode iz naše ponude na jednom mjestu. Pretražite i preuzmite PDF.',
+        'ifu-placeholder':'Traži po nazivu proizvoda ili REF broju',
+        'ifu-download':'Preuzmi PDF','ifu-open':'Otvori','ifu-soon':'Upute uskoro dostupne','ifu-product':'Stranica proizvoda',
+        'ifu-count-all':'{n} proizvoda','ifu-count-q':'{n} od {t} proizvoda za „{q}”',
+        'ifu-empty-title':'Nema rezultata','ifu-empty-text':'Provjerite naziv ili REF broj, ili nas <a href="index.html#contact">kontaktirajte</a> i poslat ćemo Vam upute.',
+        'cat-els':'Saremco ELS','cat-cmf':'Saremco CMF','cat-primers':'Primeri','cat-print':'3D print',
+        'page-back':'← Natrag na početnu',
+        'footer-copy':'© 2026 GWT Medical. Sva prava pridržana.',
+        'footer-terms':'Uvjeti korištenja','footer-privacy':'Zaštita privatnosti','footer-impressum':'Impressum',
+        'footer-link1':'Početna','footer-link3':'Kontakt',
+      },
+      en: {
+        'nav-3dprint':'Dental 3D Print','nav-printers':'3D Printers','nav-materials':'3D Print Materials','nav-print-service':'3D Printing Service',
+        'nav-dentistry':'Dentistry','nav-adhesion':'Adhesion/Etching','nav-composites':'Composites (TEGDMA, HEMA-free)',
+        'nav-cements':'Cements','nav-primers':'Primers','nav-characterization':'Characterization',
+        'nav-models-resin':'Model Resins','nav-surgical-resin':'Surgical Guide Resins','nav-services':'Services','nav-education':'Education','nav-about':'About Us','nav-support':'Support','nav-contact':'Contact',
+        'page-title':'Instructions & protocols',
+        'ifu-intro':'Instructions for use (IFU) for every product we offer, in one place. Search and download the PDF.',
+        'ifu-placeholder':'Search by product name or REF number',
+        'ifu-download':'Download PDF','ifu-open':'Open','ifu-soon':'Instructions coming soon','ifu-product':'Product page',
+        'ifu-count-all':'{n} products','ifu-count-q':'{n} of {t} products for “{q}”',
+        'ifu-empty-title':'No results','ifu-empty-text':'Check the product name or REF number, or <a href="index.html#contact">contact us</a> and we will send you the instructions.',
+        'cat-els':'Saremco ELS','cat-cmf':'Saremco CMF','cat-primers':'Primers','cat-print':'3D print',
+        'page-back':'← Back to home',
+        'footer-copy':'© 2026 GWT Medical. All rights reserved.',
+        'footer-terms':'Terms of Use','footer-privacy':'Privacy Policy','footer-impressum':'Impressum',
+        'footer-link1':'Home','footer-link3':'Contact',
+      }
+    };
+    let currentLang = 'hr';
+    function applyLang(lang) {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (translations[lang][key] !== undefined) el.innerHTML = translations[lang][key];
+      });
+      document.documentElement.lang = lang;
+      document.getElementById('langLabel').textContent = lang.toUpperCase();
+      document.getElementById('lang-hr').classList.toggle('lang-active', lang === 'hr');
+      document.getElementById('lang-en').classList.toggle('lang-active', lang === 'en');
+      currentLang = lang;
+      if (window.ifuRender) window.ifuRender();
+    }
+    applyLang('hr');
+  </script>
+  <script>
+  (function(){
+    var timer=null, active=null;
+    function open(item){
+      if(timer){clearTimeout(timer);timer=null;}
+      if(active && active!==item) active.classList.remove('ssm-open');
+      active=item; item.classList.add('ssm-open');
+    }
+    function close(item){
+      timer=setTimeout(function(){
+        item.classList.remove('ssm-open');
+        if(active===item) active=null;
+        timer=null;
+      },400);
+    }
+    document.querySelectorAll('.has-subsubmenu').forEach(function(item){
+      var dd=item.querySelector('.nav-subsubdropdown');
+      item.addEventListener('mouseenter',function(){open(item);});
+      item.addEventListener('mouseleave',function(){close(item);});
+      if(dd){
+        dd.addEventListener('mouseenter',function(){open(item);});
+        dd.addEventListener('mouseleave',function(){close(item);});
+      }
+    });
+  })();
+  </script>
+  <script>
+  (function(){
+    var ITEMS = [{"hr": "ELS kompozit", "en": "ELS composite", "ref": "7103", "cat": "els", "pdf": "instructions/els_composite.pdf", "kb": 1918, "page": "saremco-els.html"}, {"hr": "ELS kompozit flow", "en": "ELS composite flow", "ref": "7113", "cat": "els", "pdf": "instructions/els_composite_flow.pdf", "kb": 969, "page": "saremco-els-flow.html"}, {"hr": "ELS unibond", "en": "ELS unibond", "ref": "8013", "cat": "els", "pdf": "instructions/els-unibond.pdf", "kb": 886}, {"hr": "ELS duobond", "en": "ELS duobond", "ref": "8012", "cat": "els", "pdf": "instructions/els_duobond.pdf", "kb": 914, "page": "saremco-els-duobond.html"}, {"hr": "ELS cement", "en": "ELS cement", "ref": "7463", "cat": "els", "pdf": "instructions/els-cem.pdf", "kb": 936, "page": "saremco-els-cem.html"}, {"hr": "ELS seal", "en": "ELS seal", "ref": "7863", "cat": "els", "pdf": "instructions/els-seal.pdf", "kb": 880}, {"hr": "ELS bulkfill", "en": "ELS bulkfill", "ref": "7864", "cat": "els", "pdf": "instructions/els-bulkfill.pdf", "kb": 912}, {"hr": "ELS paintart", "en": "ELS paintart", "ref": "7750", "cat": "els", "pdf": "instructions/els_paintart.pdf", "kb": 1696, "page": "karakterizacija.html"}, {"hr": "CMF etch", "en": "CMF etch", "ref": "7551", "cat": "cmf", "pdf": "instructions/cmf-etch.pdf", "kb": 839}, {"hr": "CMF sustav adhezije", "en": "CMF adhesive system", "ref": "7555", "cat": "cmf", "pdf": "instructions/cmf-adhesive-system.pdf", "kb": 921, "page": "saremco-cmf-adhesive-system.html"}, {"hr": "PEEK primer", "en": "PEEK primer", "ref": "8016", "cat": "primers", "pdf": "instructions/peek-primer.pdf", "kb": 872}, {"hr": "Zirconia primer", "en": "Zirconia primer", "ref": "8067", "cat": "primers", "pdf": "instructions/zirconia-primer.pdf", "kb": 829}, {"hr": "CROWNTEC", "en": "CROWNTEC", "ref": "8066", "cat": "print", "page": "saremco-crowntec.html"}, {"hr": "DENTURETEC", "en": "DENTURETEC", "ref": "8062", "cat": "print", "page": "saremco-denturetec.html"}, {"hr": "Cleaning concentrate", "en": "Cleaning concentrate", "ref": "8069", "cat": "print"}];
+    var CATS = ['els','cmf','primers','print'];
+    var input = document.getElementById('ifuSearch'), wrap = document.getElementById('ifuSearchWrap'),
+        list = document.getElementById('ifuList'), count = document.getElementById('ifuCount'),
+        clear = document.getElementById('ifuClear');
+    var ICON_DL = '<svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>';
+    var ICON_EYE = '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>';
+
+    function norm(s){ return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d'); }
+    function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function t(k){ return translations[currentLang][k]; }
+    function tokens(q){ return norm(q).replace(/\bref\b\.?/g,' ').split(/\s+/).filter(Boolean); }
+    ITEMS.forEach(function(it){ it.hay = norm(['saremco', it.hr, it.en, it.ref, 'ref' + it.ref].join(' ')); });
+
+    // wrap matched token occurrences in <mark> (accent-insensitive, same-length normalisation)
+    function hl(text, toks){
+      if (!toks.length) return esc(text);
+      var n = norm(text), marks = new Array(text.length).fill(false);
+      toks.forEach(function(tk){ var i = n.indexOf(tk); while (i > -1) { for (var j=i;j<i+tk.length;j++) marks[j]=true; i = n.indexOf(tk, i+tk.length); } });
+      var out = '', open = false;
+      for (var i=0;i<text.length;i++){
+        if (marks[i] && !open){ out += '<mark>'; open = true; }
+        if (!marks[i] && open){ out += '</mark>'; open = false; }
+        out += esc(text[i]);
+      }
+      return out + (open ? '</mark>' : '');
+    }
+
+    function row(it, toks){
+      var name = it[currentLang];
+      var nameHtml = hl(name, toks);
+      if (it.page) nameHtml = '<a href="' + it.page + '" title="' + esc(t('ifu-product')) + '">' + nameHtml + '</a>';
+      var meta = '<span class="ifu-ref">REF ' + hl(it.ref, toks) + '</span>';
+      if (it.pdf) meta += '<span>PDF · ' + (it.kb >= 1024 ? (it.kb/1024).toFixed(1).replace('.', currentLang==='hr'?',':'.') + ' MB' : it.kb + ' KB') + '</span>';
+      var actions = it.pdf
+        ? '<a class="ifu-btn ifu-btn-primary" href="' + it.pdf + '" download="saremco-' + it.ref + '-' + it.pdf.split('/').pop() + '">' + ICON_DL + t('ifu-download') + '</a>' +
+          '<a class="ifu-btn ifu-btn-ghost" href="' + it.pdf + '" target="_blank" rel="noopener">' + ICON_EYE + t('ifu-open') + '</a>'
+        : '<span class="ifu-soon">' + t('ifu-soon') + '</span>';
+      return '<div class="ifu-row' + (it.pdf ? '' : ' no-pdf') + '"><div class="ifu-icon">PDF</div>' +
+        '<div class="ifu-info"><div class="ifu-brand">saremco</div><div class="ifu-name">' + nameHtml + '</div><div class="ifu-meta">' + meta + '</div></div>' +
+        '<div class="ifu-actions">' + actions + '</div></div>';
+    }
+
+    function render(){
+      var q = input.value.trim(), toks = tokens(q);
+      wrap.classList.toggle('has-value', input.value.length > 0);
+      var hits = ITEMS.filter(function(it){ return toks.every(function(tk){ return it.hay.indexOf(tk) > -1; }); });
+      var html = '';
+      CATS.forEach(function(c){
+        var g = hits.filter(function(it){ return it.cat === c; });
+        if (g.length) html += '<section class="ifu-group"><h2>' + t('cat-' + c) + '</h2>' + g.map(function(it){ return row(it, toks); }).join('') + '</section>';
+      });
+      list.innerHTML = html || '<div class="ifu-empty"><strong>' + t('ifu-empty-title') + '</strong>' + t('ifu-empty-text') + '</div>';
+      count.textContent = (q ? t('ifu-count-q') : t('ifu-count-all')).replace('{n}', hits.length).replace('{t}', ITEMS.length).replace('{q}', q);
+      input.placeholder = t('ifu-placeholder');
+      clear.setAttribute('aria-label', currentLang === 'en' ? 'Clear search' : 'Obriši pretragu');
+      input.setAttribute('aria-label', t('ifu-placeholder'));
+    }
+
+    var params = new URLSearchParams(location.search);
+    if (params.get('q')) input.value = params.get('q');
+    input.addEventListener('input', function(){
+      render();
+      var u = new URL(location.href);
+      if (input.value.trim()) u.searchParams.set('q', input.value.trim()); else u.searchParams.delete('q');
+      history.replaceState(null, '', u);
+    });
+    input.addEventListener('keydown', function(e){ if (e.key === 'Escape') { input.value = ''; input.dispatchEvent(new Event('input')); } });
+    clear.addEventListener('click', function(){ input.value = ''; input.dispatchEvent(new Event('input')); input.focus(); });
+    window.ifuRender = render;
+    render();
+  })();
+  </script>
+  <!-- WHATSAPP SUPPORT -->
+  <style>
+    .wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 1500; width: 58px; height: 58px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.25); transition: transform 0.2s, box-shadow 0.2s; text-decoration: none; }
+    .wa-float:hover { transform: scale(1.08); box-shadow: 0 10px 28px rgba(0,0,0,0.3); }
+    .wa-float svg { width: 32px; height: 32px; fill: #fff; }
+    .wa-tip { position: absolute; right: 70px; top: 50%; transform: translateY(-50%); background: #fff; color: #111827; font-size: 0.85rem; font-weight: 600; padding: 0.45rem 0.8rem; border-radius: 8px; white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,0.15); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    .wa-float:hover .wa-tip { opacity: 1; }
+    @media (max-width: 600px) { .wa-float { right: 16px; bottom: 16px; width: 54px; height: 54px; } .wa-tip { display: none; } }
+  </style>
+  <a class="wa-float" id="wa-float" href="https://wa.me/385976107576" target="_blank" rel="noopener" aria-label="WhatsApp" data-product="">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    <span class="wa-tip" id="wa-tip">Podrška putem WhatsAppa</span>
+  </a>
+  <script>
+  (function(){
+    var a = document.getElementById('wa-float'), tip = document.getElementById('wa-tip');
+    function lang(){ return (typeof currentLang !== 'undefined' && currentLang === 'en') ? 'en' : 'hr'; }
+    function update(){
+      var en = lang() === 'en', p = a.dataset.product;
+      var msg = en ? (p ? 'Hello, I have a question about ' + p + '.' : 'Hello, I have a question about ')
+                   : (p ? 'Pozdrav, imam pitanje vezano uz ' + p + '.' : 'Pozdrav, imam pitanje vezano uz ');
+      a.href = 'https://wa.me/385976107576?text=' + encodeURIComponent(msg);
+      tip.textContent = en ? 'Support via WhatsApp' : 'Podrška putem WhatsAppa';
+    }
+    a.addEventListener('mouseenter', update);
+    a.addEventListener('focus', update);
+    a.addEventListener('touchstart', update, { passive: true });
+    update();
+  })();
+  </script>
+</body>
+</html>

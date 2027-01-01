@@ -2,7 +2,7 @@
 (function () {
   var items = [
     { key: 'edu',    icon: 'education',    href: '#', hr: 'Tečajevi/Edukacije', en: 'Courses/Education' },
-    { key: 'ifu',    icon: 'instructions', href: '#', hr: 'Upute i protokoli',  en: 'Instructions & protocols' },
+    { key: 'ifu',    icon: 'instructions', href: 'upute-i-protokoli.html', hr: 'Upute i protokoli',  en: 'Instructions & protocols' },
     { key: 'news',   icon: 'newsletter',   href: '#', hr: 'Newsletter',         en: 'Newsletter' },
     { key: 'signin', icon: 'account',      href: '#', hr: 'Prijavite se',       en: 'Sign in' }
   ];
