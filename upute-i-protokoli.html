@@ -85,7 +85,10 @@
     .ifu-group { margin-bottom: 1rem; }
     .ifu-group h2 { font-family: 'Albert Sans', system-ui, sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); padding-bottom: 0.6rem; border-bottom: 2px solid var(--blue-pale); margin-bottom: 0.4rem; }
     .ifu-row { display: flex; align-items: center; gap: 1.25rem; padding: 1rem 0.25rem; border-bottom: 1px solid var(--grey-200); }
-    .ifu-icon { flex-shrink: 0; width: 44px; height: 52px; border-radius: 6px; background: var(--blue-pale); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.04em; }
+    .ifu-icon { flex-shrink: 0; width: 64px; height: 64px; border-radius: 10px; background: var(--blue-pale); color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.04em; }
+    .ifu-icon.has-img { width: 64px; height: 64px; background: #fff; border: 1px solid var(--grey-200); border-radius: 10px; padding: 4px; }
+    .ifu-icon.has-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .ifu-row.no-pdf .ifu-icon.has-img { background: #fff; }
     .ifu-row.no-pdf .ifu-icon { background: var(--grey-100); color: #9AA7B8; }
     .ifu-info { flex: 1; min-width: 0; }
     .ifu-brand { font-size: 0.75rem; color: var(--grey-600); text-transform: lowercase; letter-spacing: 0.02em; }
@@ -109,8 +112,8 @@
     @media (max-width: 680px) {
       .ifu-body { position: static; transform: none; width: 100%; max-height: none; margin-top: 14px; animation: none; padding: 0.8rem 1rem 0.3rem; }
       .ifu-row { flex-wrap: wrap; gap: 0.9rem; }
-      .ifu-actions { width: 100%; padding-left: calc(44px + 0.9rem); }
-      .ifu-icon { width: 38px; height: 46px; }
+      .ifu-actions { width: 100%; padding-left: calc(56px + 0.9rem); }
+      .ifu-icon, .ifu-icon.has-img { width: 56px; height: 56px; }
       .ifu-search input { height: 54px; font-size: 1rem; }
     }
 
@@ -381,6 +384,7 @@
   (function(){
     var ITEMS = [{"hr": "ELS kompozit", "en": "ELS composite", "ref": "7103", "cat": "els", "pdf": "instructions/els_composite.pdf", "kb": 1918, "page": "saremco-els.html"}, {"hr": "ELS kompozit flow", "en": "ELS composite flow", "ref": "7113", "cat": "els", "pdf": "instructions/els_composite_flow.pdf", "kb": 969, "page": "saremco-els-flow.html"}, {"hr": "ELS unibond", "en": "ELS unibond", "ref": "8013", "cat": "els", "pdf": "instructions/els-unibond.pdf", "kb": 886}, {"hr": "ELS duobond", "en": "ELS duobond", "ref": "8012", "cat": "els", "pdf": "instructions/els_duobond.pdf", "kb": 914, "page": "saremco-els-duobond.html"}, {"hr": "ELS cement", "en": "ELS cement", "ref": "7463", "cat": "els", "pdf": "instructions/els-cem.pdf", "kb": 936, "page": "saremco-els-cem.html"}, {"hr": "ELS seal", "en": "ELS seal", "ref": "7863", "cat": "els", "pdf": "instructions/els-seal.pdf", "kb": 880}, {"hr": "ELS bulkfill", "en": "ELS bulkfill", "ref": "7864", "cat": "els", "pdf": "instructions/els-bulkfill.pdf", "kb": 912}, {"hr": "ELS paintart", "en": "ELS paintart", "ref": "7750", "cat": "els", "pdf": "instructions/els_paintart.pdf", "kb": 1696, "page": "karakterizacija.html"}, {"hr": "CMF etch", "en": "CMF etch", "ref": "7551", "cat": "cmf", "pdf": "instructions/cmf-etch.pdf", "kb": 839}, {"hr": "CMF sustav adhezije", "en": "CMF adhesive system", "ref": "7555", "cat": "cmf", "pdf": "instructions/cmf-adhesive-system.pdf", "kb": 921, "page": "saremco-cmf-adhesive-system.html"}, {"hr": "PEEK primer", "en": "PEEK primer", "ref": "8016", "cat": "primers", "pdf": "instructions/peek-primer.pdf", "kb": 872}, {"hr": "Zirconia primer", "en": "Zirconia primer", "ref": "8067", "cat": "primers", "pdf": "instructions/zirconia-primer.pdf", "kb": 829}, {"hr": "CROWNTEC", "en": "CROWNTEC", "ref": "8066", "cat": "print", "page": "saremco-crowntec.html"}, {"hr": "DENTURETEC", "en": "DENTURETEC", "ref": "8062", "cat": "print", "page": "saremco-denturetec.html"}, {"hr": "Cleaning concentrate", "en": "Cleaning concentrate", "ref": "8069", "cat": "print"}];
     var CATS = ['els','cmf','primers','print'];
+    var IMG = ['7103','7113','8012','7463','7750','7551','7555','8066','8062','8069']; // refs with a thumbnail in brand_assets/ifu/
     var input = document.getElementById('ifuSearch'), wrap = document.getElementById('ifuSearchWrap'),
         list = document.getElementById('ifuList'), count = document.getElementById('ifuCount'),
         clear = document.getElementById('ifuClear');
@@ -417,7 +421,7 @@
         ? '<a class="ifu-btn ifu-btn-primary" href="' + it.pdf + '" download="saremco-' + it.ref + '-' + it.pdf.split('/').pop() + '">' + ICON_DL + t('ifu-download') + '</a>' +
           '<a class="ifu-btn ifu-btn-ghost" href="' + it.pdf + '" target="_blank" rel="noopener">' + ICON_EYE + t('ifu-open') + '</a>'
         : '<span class="ifu-soon">' + t('ifu-soon') + '</span>';
-      return '<div class="ifu-row' + (it.pdf ? '' : ' no-pdf') + '"><div class="ifu-icon">PDF</div>' +
+      return '<div class="ifu-row' + (it.pdf ? '' : ' no-pdf') + '"><div class="ifu-icon' + (IMG.indexOf(it.ref) > -1 ? ' has-img' : '') + '">' + (IMG.indexOf(it.ref) > -1 ? '<img src="brand_assets/ifu/' + it.ref + '.webp" alt="" loading="lazy">' : 'PDF') + '</div>' +
         '<div class="ifu-info"><div class="ifu-brand">saremco</div><div class="ifu-name">' + nameHtml + '</div><div class="ifu-meta">' + meta + '</div></div>' +
         '<div class="ifu-actions">' + actions + '</div></div>';
     }
